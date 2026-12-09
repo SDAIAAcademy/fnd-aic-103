@@ -1,0 +1,71 @@
+<article class="lab" data-lab="1.1">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Vendor A tells Najaib's procurement lead that its document agent "scores 81% on your own task suite". By the end you can say what that 81% counts, how many documents the agent actually finished, and up to what length of task it finishes most of them.</p>
+  </div>
+
+  <div class="callout warn"><b>AI-off.</b> Work this lab with the spreadsheet only: no chat assistant, no AI feature of the spreadsheet. The point is to see the numbers move under your own formulas.</div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="files/D1_1_workbook.xlsx">D1_1_workbook.xlsx</a>: the log on the <code>data</code> sheet and a <code>work</code> sheet with one labelled cell per quantity</li>
+    <li>or the raw log, <a href="files/agent_runs.csv">agent_runs.csv</a>, in any spreadsheet</li>
+    <li>the case in one page: <a href="files/case_brief.md">case_brief.md</a></li>
+  </ul>
+
+  <div class="step">
+    <h3>Read the vendor's claim and the columns of the log <span class="min">5 min</span></h3>
+    <p>The log has one row per task: <code>clerk_minutes</code> is how long an experienced Najaib clerk takes to do the task by hand; each task has five checks (fields filled, totals right, codes valid and so on), and <code>checks_passed</code> says how many the agent's document passed. Write down, before computing anything, what you think "81%" is a percentage of.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the share of checks passed per task and its average <span class="min">8 min</span></h3>
+    <p>Fill a column with <code>checks_passed / checks_total</code> for every task, then average it in the <code>work</code> sheet. Compare your average with the vendor's figure.</p>
+  </div>
+
+  <div class="step">
+    <h3>Mark the finished tasks and compute the finished rate <span class="min">8 min</span></h3>
+    <p>A document a clerk must still correct is not finished. Fill a column with 1 when every check passed and 0 otherwise (<code>=IF(E2=D2,1,0)</code>), then compute the share of finished tasks.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the finished rate in each band of clerk minutes <span class="min">10 min</span></h3>
+    <p>Use five bands: 2 to 5, 6 to 15, 16 to 30, 31 to 60 and 61 to 120 minutes. For each, count the tasks and the finished tasks with <code>COUNTIFS</code>, and divide.</p>
+    <table class="t small">
+      <tr><th>Band (clerk minutes)</th><th class="num">Finished rate</th></tr>
+      <tr><td>2 to 5</td><td class="fill"></td></tr>
+      <tr><td>6 to 15</td><td class="fill"></td></tr>
+      <tr><td>16 to 30</td><td class="fill"></td></tr>
+      <tr><td>31 to 60</td><td class="fill"></td></tr>
+      <tr><td>61 to 120</td><td class="fill"></td></tr>
+    </table>
+  </div>
+
+  <div class="step">
+    <h3>Read off the bands that hold the 50% and the 80% horizon <span class="min">6 min</span></h3>
+    <p>The 50% time horizon is the task length at which the agent finishes half the tasks; the 80% horizon, four in five. With five bands you cannot read an exact number: name the longest band whose rate is at or above 50%, and the same for 80%.</p>
+  </div>
+
+  <div class="step">
+    <h3>Write the rescored claim in two sentences <span class="min">8 min</span></h3>
+    <p>Rewrite the vendor's sentence so that a buyer reads what the agent finishes, on which tasks, and what the 81% does and does not mean. Keep the vendor's number and yours apart, and label each.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Weight each task by its clerk minutes: what share of the clerks' working time did the agent deliver as finished documents? Why is it lower than the finished rate?</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Does your average share of checks reproduce the vendor's figure? If not, which column did you divide?</li>
+    <li>Which number would a clerk who must still fix every unfinished document care about?</li>
+    <li>Why does a horizon need tasks grouped by length, and not one overall rate?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The reference numbers and the rescored sentence are in <code>labs/solutions/answer_key.md</code> (section 1.1), computed by <code>labs/solutions/check_all.py</code>; the solution workbook is <code>labs/solutions/D1_1_solution.xlsx</code>. Do not show them before the debrief.</p>
+    <p>Traps: averaging <code>checks_passed</code> without dividing by five; counting a task with four of five checks as finished; reading a horizon from the overall rate. The log is shuffled on purpose: participants must group by length themselves.</p>
+  </details>
+</article>

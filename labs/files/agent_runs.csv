@@ -1,0 +1,41 @@
+task_id,task_type,clerk_minutes,checks_total,checks_passed
+T01,delivery note,3,5,5
+T02,certificate of origin request,25,5,3
+T03,packing list,2,5,5
+T04,rate quote,97,5,2
+T05,cargo manifest line,20,5,4
+T06,commercial invoice check,2,5,5
+T07,shipping instruction,8,5,5
+T08,booking confirmation,111,5,3
+T09,delivery note,18,5,5
+T10,certificate of origin request,7,5,5
+T11,packing list,113,5,4
+T12,rate quote,5,5,5
+T13,cargo manifest line,5,5,5
+T14,commercial invoice check,24,5,4
+T15,shipping instruction,44,5,3
+T16,booking confirmation,6,5,5
+T17,delivery note,58,5,3
+T18,certificate of origin request,100,5,4
+T19,packing list,4,5,5
+T20,rate quote,15,5,4
+T21,cargo manifest line,2,5,5
+T22,commercial invoice check,6,5,5
+T23,shipping instruction,49,5,3
+T24,booking confirmation,27,5,4
+T25,delivery note,5,5,5
+T26,certificate of origin request,54,5,4
+T27,packing list,13,5,4
+T28,rate quote,44,5,4
+T29,cargo manifest line,52,5,3
+T30,commercial invoice check,76,5,3
+T31,shipping instruction,38,5,5
+T32,booking confirmation,103,5,3
+T33,delivery note,18,5,5
+T34,certificate of origin request,17,5,5
+T35,packing list,54,5,2
+T36,rate quote,66,5,3
+T37,cargo manifest line,9,5,5
+T38,commercial invoice check,110,5,2
+T39,shipping instruction,9,5,5
+T40,booking confirmation,27,5,3
