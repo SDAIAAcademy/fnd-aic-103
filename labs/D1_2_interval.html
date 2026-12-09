@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.2 · Interval for a two-model accuracy gap · Reading AI Evidence: Benchmarks, Claims and Statistics</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_2_interval.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day1.html#lab-1-2">Back to the slides</a></nav></div>
+<span class="tag">Lab 1.2</span>
+<h1>Interval for a two-model accuracy gap</h1>
+<p>A paired 95% interval for Model Q against Model P on 400 shared questions, overall and in Arabic, with a verdict. AI-off.</p>
+<div class="meta"><span>45 minutes</span><span>Day 1</span><span>Session 2: A gain or sampling noise</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.2">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Vendor B tells the operations director that "Model Q is 4 points more accurate than Model P on your 400-question shipment-rules set, and better in Arabic too". By the end you have a 95% interval for each gap and a one-line verdict on each: larger than sampling noise, or not shown.</p>
+  </div>
+
+  <div class="callout warn"><b>AI-off.</b> Spreadsheet only. The calculation template walks you through every cell.</div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="files/D1_2_workbook.xlsx">D1_2_workbook.xlsx</a>: per-item scores on the <code>data</code> sheet (1 = right, 0 = wrong) and the calculation template on the <code>work</code> sheet</li>
+    <li>or <a href="files/item_scores.csv">item_scores.csv</a> in any spreadsheet</li>
+  </ul>
+
+  <div class="step">
+    <h3>Read Vendor B's claim and the item file <span class="min">5 min</span></h3>
+    <p>Both models answered the same 400 questions, 100 of them in Arabic. Note what the claim says about each language, and how many items each part of it rests on.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute each model's accuracy and the gap <span class="min">6 min</span></h3>
+    <p>Accuracy is the average of a 0 and 1 column. The gap is Q minus P. Check that you reproduce the vendor's 4 points.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the per-item differences and the paired standard error <span class="min">10 min</span></h3>
+    <p>Fill column E with <code>=D2-C2</code>: 1 where only Q is right, -1 where only P is right, 0 where they agree. The gap is the average of this column, and its standard error is the column's standard deviation divided by the square root of the number of items.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the 95% interval and write the verdict <span class="min">8 min</span></h3>
+    <p>The interval is the gap plus and minus 1.96 standard errors. If it excludes zero, the gap is larger than sampling noise; say also how small the gap could plausibly be. Write the verdict in one line.</p>
+  </div>
+
+  <div class="step">
+    <h3>Repeat on the Arabic items <span class="min">10 min</span></h3>
+    <p>Use <code>AVERAGEIF</code> for the Arabic gap. For its standard deviation, the template uses the items where the models disagree: each difference there is 1 or -1, so its square is 1. Then the interval and a verdict, as before.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compare with the unpaired interval <span class="min">6 min</span></h3>
+    <p>Compute the interval as if the two models had answered different sets of questions: add p(1-p)/n for P and the same for Q, then take the square root of the sum. Is it wider or narrower than the paired one, and does the verdict change?</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>How many Arabic items would the test need for the Arabic interval to be as narrow as the overall one, if the standard deviation of the differences stayed the same? (The standard error falls with the square root of n.)</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why can the paired interval be narrower than the unpaired one on the same data?</li>
+    <li>Does "the interval excludes zero" mean the gap is large? What does the lower end tell you?</li>
+    <li>What does the width of the Arabic interval tell you about the 100 items behind it?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Reference numbers and verdicts: <code>labs/solutions/answer_key.md</code> (section 1.2); solution workbook <code>labs/solutions/D1_2_solution.xlsx</code>. <code>check_all.py</code> confirms each verdict with a t interval and an exact test on the disagreeing items, so the verdicts do not depend on using 1.96.</p>
+    <p>Traps: STDEV over the 0 and 1 columns instead of the difference column; dividing by n instead of the square root of n; reading overlap of two separate accuracy intervals as "no difference".</p>
+  </details>
+</article>
+<nav class="pager"><a href="D1_1_partial_credit.html" rel="prev">← Previous lab</a><a href="D1_3_comparability.html" rel="next">Next lab →</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Reading AI Evidence: Benchmarks, Claims and Statistics<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 6a1e9cf</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T12:03:34Z","version":"2027.1.0","commit":"6a1e9cf"},"course":{"id":"fnd-aic-103","code":"FND-AIC-103","title":"Reading AI Evidence: Benchmarks, Claims and Statistics","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fnd-aic-103/","repo":"SDAIAAcademy/fnd-aic-103","home":"../index.html"},"lab":{"id":"1.2","title":"Interval for a two-model accuracy gap","summary":"A paired 95% interval for Model Q against Model P on 400 shared questions, overall and in Arabic, with a verdict. AI-off.","minutes":45,"day":1,"unit":"Day 1","session":2,"deck":"../slides/day1.html#lab-1-2","prev":"D1_1_partial_credit.html","next":"D1_3_comparability.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

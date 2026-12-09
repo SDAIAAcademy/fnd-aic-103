@@ -1,0 +1,544 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T12:03:34Z",
+    "version": "2027.1.0",
+    "commit": "6a1e9cf"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "slides": [
+    {
+      "deck": "day1",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Reading AI evidence",
+      "text": "SDAIA Academy · Reading AI Evidence: Benchmarks, Claims and Statistics Reading AI evidence Day 1: Four sessions with a 45-minute lab each, after 60 minutes of guided pre-reading Data & AI Foundations Track1 teaching day + capstone day4 sessions · 4 labsFND-AIC-103",
+      "href": "../slides/day1.html#title"
+    },
+    {
+      "deck": "day1",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "Reading AI evidence",
+      "text": "Today Reading AI evidence Session 1 · What a benchmark score counts Construct, items and scoring; contamination, saturation and audits; partial credit against finished tasks; 50% and 80% time horizons Session 2 · A gain or sampling noise Sampling noise in an accuracy; the standard error; an interval for a difference; paired comparisons on shared items; ranks from pairwise votes Session 3 · Same benchmark, different result Attempts, harness, token budget, grader, task subset and model build; the same model under a different harness; cost per completed task Session 4 · Claims about use and value Denominators, units, question wording and time windows; self-report against randomised trials; what model and system cards leave out; the evidence brief",
+      "href": "../slides/day1.html#agenda"
+    },
+    {
+      "deck": "day1",
+      "id": "setup",
+      "n": 3,
+      "session": 0,
+      "title": "A spreadsheet, the course files and your three validity notes",
+      "text": "Before we start A spreadsheet, the course files and your three validity notes A spreadsheet Any spreadsheet that opens .xlsx and has COUNTIFS and STDEV. Open labs/files/D1_1_workbook.xlsx to prove it. The case Najaib Freight Company's Strategy Office, in labs/files/case_brief.md. Synthetic: roles, not people; labels, not products. The pre-reading Your validity notes on three public benchmarks. Session 1 starts from them. AI levels today. Labs 1.1 and 1.2 and the scenario check without AI. Labs 1.3 and 1.4 with AI as a tutor. The brief may use AI to find sources, with every number traced.",
+      "href": "../slides/day1.html#setup"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 4,
+      "session": 1,
+      "title": "What a benchmark score counts",
+      "text": "Session 1 What a benchmark score counts Name what a benchmark claims to measure and two threats to that claim, with the audit evidence for each Rescore an agent run as finished tasks as well as partial credit, and say which one a buyer needs Read a 50% and an 80% time horizon from task results grouped by human task length 01",
+      "href": "../slides/day1.html#s1"
+    },
+    {
+      "deck": "day1",
+      "id": "score-is-a-claim",
+      "n": 5,
+      "session": 1,
+      "title": "A benchmark score is a claim about a skill nobody can see directly",
+      "text": "What a benchmark is A benchmark score is a claim about a skill nobody can see directly Construct the skill it is meant to measure: \"knowledge across subjects\", \"fixing real code\" → Items the questions or tasks that stand in for it → Scoring what counts as right: an exact answer, passing tests, a grader's rubric Validity asks whether a high score really means more of the construct. Each arrow is a place where it can break.",
+      "href": "../slides/day1.html#score-is-a-claim"
+    },
+    {
+      "deck": "day1",
+      "id": "audits",
+      "n": 6,
+      "session": 1,
+      "title": "Each audit found a different crack in the claim",
+      "text": "Your pre-reading Each audit found a different crack in the claim Benchmark What the audit found MMLU An estimated 6.49% of questions contain errors; 57% of the analysed Virology questions GSM8K On a fresh look-alike set, accuracy drops of up to 8%, with several model families overfitting SWE-bench Of 1,699 tasks reviewed, 68.3% filtered as underspecified, unfairly tested or otherwise unusable Sources: Gema et al. 2024; Zhang et al. 2024; the SWE-bench Verified audit, 2024.",
+      "href": "../slides/day1.html#audits"
+    },
+    {
+      "deck": "day1",
+      "id": "contamination",
+      "n": 7,
+      "session": 1,
+      "title": "A test that leaked into the training data measures memory",
+      "text": "Contamination A test that leaked into the training data measures memory Public benchmarks sit on the open web, with their answers A model trained on that text can recall items, not solve them The test: write fresh items in the same style and difficulty, and compare A drop on the fresh set is the size of the problem What to ask a vendor Was the benchmark's text in the training data? Was the model also scored on items written after its training cut-off, or held privately?",
+      "href": "../slides/day1.html#contamination"
+    },
+    {
+      "deck": "day1",
+      "id": "saturation",
+      "n": 8,
+      "session": 1,
+      "title": "When every model scores near the top, the benchmark stops separating them",
+      "text": "Saturation When every model scores near the top, the benchmark stops separating them MMMU +18.8 GPQA +48.9 SWE-bench +67.3 Percentage points gained in the year after each benchmark was introduced in 2023. Source: AI Index 2025. A year later: the 2026 AI Index reports SWE-bench Verified \"rose from 60% to near 100% in a single year\". Near the ceiling, a gap of a point or two is mostly noise and invalid items.",
+      "href": "../slides/day1.html#saturation"
+    },
+    {
+      "deck": "day1",
+      "id": "left-out",
+      "n": 9,
+      "session": 1,
+      "title": "What a benchmark leaves out is part of its validity",
+      "text": "Coverage What a benchmark leaves out is part of its validity A benchmark covers only the language its items are written in ArabicMMLU has 14,575 questions in Modern Standard Arabic over 40 tasks, from school exams Its authors report that the top Arabic-centric model scored 62.3% A score in one language is not evidence for another At Najaib Shipment documents arrive in Arabic and English. A note that quotes an English-only score says so in one line.",
+      "href": "../slides/day1.html#left-out"
+    },
+    {
+      "deck": "day1",
+      "id": "partial-vs-finished",
+      "n": 10,
+      "session": 1,
+      "title": "Partial credit and finished tasks answer different questions",
+      "text": "Partial credit Partial credit and finished tasks answer different questions 77.5% average share of checks passed 35% tasks with every check passed One agent, one log: Najaib's sales desk tried a quoting agent on 20 rate quotes of four checks each (synthetic; computed by labs/_tools/slide_numbers.py). Ask which one the decision needs. A quote with one wrong check still goes back to a person.",
+      "href": "../slides/day1.html#partial-vs-finished"
+    },
+    {
+      "deck": "day1",
+      "id": "time-horizon",
+      "n": 11,
+      "session": 1,
+      "title": "A time horizon reads success against how long the task takes a person",
+      "text": "Time horizons A time horizon reads success against how long the task takes a person 50% horizon: the task length, in human time, at which an agent succeeds half the time METR reported in 2025 that it had doubled about every seven months since 2019 80% horizon: the same at four in five; METR finds it about five times shorter Same model, two horizons: which one fits the job? Quote length Finished under 10 min 5 of 6 10 to 29 min 2 of 6 30 to 60 min 0 of 5 over 60 min 0 of 3",
+      "href": "../slides/day1.html#time-horizon"
+    },
+    {
+      "deck": "day1",
+      "id": "check-partial",
+      "n": 12,
+      "session": 1,
+      "title": "Which figure should the buyer ask for?",
+      "text": "Checkpoint Which figure should the buyer ask for? A vendor reports \"an average score of 0.9 on 50 tasks, each graded by 10 checks\". The buyer can only use documents that pass every check. Which figure should the buyer ask for? The same average score, measured on 200 tasks The average score weighted by task length The share of tasks passing all 10 checks The median score across the 50 tasks",
+      "href": "../slides/day1.html#check-partial"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-1",
+      "n": 13,
+      "session": 1,
+      "title": "Partial credit against completed tasks",
+      "text": "Lab 1.1 · 45 min Partial credit against completed tasks Rescore Vendor A's 40-task agent log as finished tasks and by task length. AI-off. D1_1_partial_credit.html Read the vendor's claim and the columns of the log 5 min Compute the share of checks passed per task and its average 8 min Mark the finished tasks and compute the finished rate 8 min Compute the finished rate in each band of clerk minutes 10 min Read off the bands that hold the 50% and the 80% horizon 6 min Write the rescored claim in two sentences 8 min ✱ Stretch: Weight each task by its clerk minutes: what share of the clerks' working time did the agent deliver finished?",
+      "href": "../slides/day1.html#lab-1-1"
+    },
+    {
+      "deck": "day1",
+      "id": "s2",
+      "n": 14,
+      "session": 2,
+      "title": "A gain or sampling noise",
+      "text": "Session 2 A gain or sampling noise Compute the standard error and a 95% interval for an accuracy difference between two models Use the paired difference when both models answered the same items, and say why it is narrower Decide in one line whether a reported gain or a leaderboard rank exceeds its noise 02",
+      "href": "../slides/day1.html#s2"
+    },
+    {
+      "deck": "day1",
+      "id": "debrief-1-1",
+      "n": 15,
+      "session": 2,
+      "title": "The agent averages 81% of checks and finishes 45% of tasks",
+      "text": "Lab 1.1 debrief The agent averages 81% of checks and finishes 45% of tasks Clerk minutes Finished 2 to 5 100% 6 to 15 75% 16 to 30 37.5% 31 to 60 12.5% 61 to 120 0% Horizons: 50% in the 6 to 15 minute band, 80% in the 2 to 5 minute band. Weighted by clerk time, 11.3% of the work was delivered finished.",
+      "href": "../slides/day1.html#debrief-1-1"
+    },
+    {
+      "deck": "day1",
+      "id": "sampling-noise",
+      "n": 16,
+      "session": 2,
+      "title": "Every accuracy carries noise from which items happened to be asked",
+      "text": "Sampling noise Every accuracy carries noise from which items happened to be asked Items in the test Standard error 95% margin 100 4.3 pts 8.5 pts 400 2.2 pts 4.2 pts 1,000 1.4 pts 2.7 pts For a model that is right 75% of the time: SE = square root of p(1-p)/n. Computed by labs/_tools/slide_numbers.py. Four times the items halves the noise. A 2-point lead on 100 questions is well inside it.",
+      "href": "../slides/day1.html#sampling-noise"
+    },
+    {
+      "deck": "day1",
+      "id": "gap-interval",
+      "n": 17,
+      "session": 2,
+      "title": "Report a gap with its interval, then read the interval",
+      "text": "A gap between two models Report a gap with its interval, then read the interval 1 · Gap accuracy of B minus accuracy of A → 2 · Standard error of the gap, paired when the items are shared → 3 · Interval gap ± 1.96 × SE → 4 · Verdict excludes zero, or not shown; and how small it could be One line: \"B leads A by 3 points (95% interval -0.4 to 6.4): not shown on this test.\"",
+      "href": "../slides/day1.html#gap-interval"
+    },
+    {
+      "deck": "day1",
+      "id": "paired",
+      "n": 18,
+      "session": 2,
+      "title": "When both models answer the same items, compare them item by item",
+      "text": "Paired comparison When both models answer the same items, compare them item by item Per item: 1 if only B is right, -1 if only A is, 0 if they agree The gap is the average; its SE is the SD of that column over the square root of n Items both get right, or both get wrong, carry no noise about the gap 500 shared questions 95% interval Gap, B minus A 3.0 pts Paired -0.4 to 6.4 Unpaired -2.6 to 8.6 Synthetic: A right on 350, B on 365; only B right on 45, only A on 30. Computed by labs/_tools/slide_numbers.py.",
+      "href": "../slides/day1.html#paired"
+    },
+    {
+      "deck": "day1",
+      "id": "overlap-trap",
+      "n": 19,
+      "session": 2,
+      "title": "Two overlapping intervals do not prove \"no difference\"",
+      "text": "A common misreading Two overlapping intervals do not prove \"no difference\" The misreading Each model's accuracy has its own interval; they overlap; \"so the models are the same\". The reading Build one interval for the difference itself, paired when the items are shared. Overlap of two separate intervals is not that test. Not shown is not \"equal\". An interval from -0.4 to 6.4 points is compatible with no gap and with a 6-point gap.",
+      "href": "../slides/day1.html#overlap-trap"
+    },
+    {
+      "deck": "day1",
+      "id": "pairwise-votes",
+      "n": 20,
+      "session": 2,
+      "title": "A rank from votes is an estimate, with its own interval",
+      "text": "Leaderboards built on pairwise votes A rank from votes is an estimate, with its own interval People compare two anonymous answers and vote; ratings come from the wins 52% of 400 votes is an interval from 47.1% to 56.9%: a tie is inside Close ranks are often ties Prompts are whatever voters ask: in the platform's paper, 77% of conversations were in English An audit of one such leaderboard Undisclosed private testing let a few providers try many variants and publish the best, which biases their scores.",
+      "href": "../slides/day1.html#pairwise-votes"
+    },
+    {
+      "deck": "day1",
+      "id": "check-interval",
+      "n": 21,
+      "session": 2,
+      "title": "What do you write in the note?",
+      "text": "Checkpoint What do you write in the note? On 200 shared questions, Model B leads Model A by 2 points. The paired 95% interval for the gap is -1.5 to 5.5 points. What goes in the Strategy Office note? Not shown: the gap could be zero, or as large as 5.5 Model B is better, as the measured gap is positive Model A is better, since the interval dips below zero The two models are equal, since the interval holds zero",
+      "href": "../slides/day1.html#check-interval"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-2",
+      "n": 22,
+      "session": 2,
+      "title": "Interval for a two-model accuracy gap",
+      "text": "Lab 1.2 · 45 min Interval for a two-model accuracy gap A paired 95% interval for Model Q against Model P on 400 shared questions, overall and in Arabic, with a verdict. AI-off. D1_2_interval.html Read Vendor B's claim and the item file 5 min Compute each model's accuracy and the gap 6 min Compute the per-item differences and the paired standard error 10 min Compute the 95% interval and write the verdict 8 min Repeat on the Arabic items 10 min Compare with the unpaired interval 6 min ✱ Stretch: How many Arabic items would the test need for the Arabic interval to be as narrow as the overall one?",
+      "href": "../slides/day1.html#lab-1-2"
+    },
+    {
+      "deck": "day1",
+      "id": "s3",
+      "n": 23,
+      "session": 3,
+      "title": "Same benchmark, different result",
+      "text": "Session 3 Same benchmark, different result List every difference between two published runs of one benchmark on a comparability checklist Rescore one run on the other run's rules, one difference at a time, and say what is left unexplained Compute the cost per completed task of each run 03",
+      "href": "../slides/day1.html#s3"
+    },
+    {
+      "deck": "day1",
+      "id": "debrief-1-2",
+      "n": 24,
+      "session": 3,
+      "title": "The overall gap is real but could be small; the Arabic gap is not shown",
+      "text": "Lab 1.2 debrief The overall gap is real but could be small; the Arabic gap is not shown Gap, Q minus P Paired 95% interval Overall, 4.0 pts (400 items) 0.8 to 7.2 Arabic, 2.0 pts (100 items) -5.9 to 9.9 Overall, unpaired -1.8 to 9.8 Pairing changed the verdict. The unpaired interval would have called a real gap noise. \"Better in Arabic too\" rests on 100 items and is not shown.",
+      "href": "../slides/day1.html#debrief-1-2"
+    },
+    {
+      "deck": "day1",
+      "id": "same-model",
+      "n": 25,
+      "session": 3,
+      "title": "The same model can score 10 points apart under different settings",
+      "text": "Same model, different settings The same model can score 10 points apart under different settings 65% the developer's reported score 55% ± 3 16 independent runs, averaged One model on GPQA Diamond. Epoch AI attributes the gap to \"differences in evaluation settings\" and notes that prompts and temperatures often go unreported. Source: Epoch AI benchmarking hub.",
+      "href": "../slides/day1.html#same-model"
+    },
+    {
+      "deck": "day1",
+      "id": "factors",
+      "n": 26,
+      "session": 3,
+      "title": "Before comparing two scores, check eight things",
+      "text": "The comparability checklist Before comparing two scores, check eight things Factor The question to ask Who ran it The developer, or an independent group? Model build The same release, or a preview? Tasks counted All of them, or a subset? Which denominator? Attempts One try, or the best of several? Partial credit Finished only, or a threshold on a partial score? Grader Tests, exact match, or a model-graded rubric? Harness Which tools, planner, retries, prompts? Token budget How much the agent may spend before it stops",
+      "href": "../slides/day1.html#factors"
+    },
+    {
+      "deck": "day1",
+      "id": "attempts",
+      "n": 27,
+      "session": 3,
+      "title": "The best of three tries is a different number from one try",
+      "text": "Attempts The best of three tries is a different number from one try 1 attempt 40% best of 2 64% best of 3 78.4% best of 5 92.2% If one attempt succeeds 40% of the time and attempts are independent: 1 - 0.6 to the power k. Computed by labs/_tools/slide_numbers.py. Who picks the best attempt? In use, a clerk gets one answer and has to know if it is right.",
+      "href": "../slides/day1.html#attempts"
+    },
+    {
+      "deck": "day1",
+      "id": "budget-grader",
+      "n": 28,
+      "session": 3,
+      "title": "The harness, the budget and the grader decide what \"solved\" means",
+      "text": "The bar itself The harness, the budget and the grader decide what \"solved\" means Harness The program around the model: its tools, planner and retries. A better harness raises the score of the same model. Token budget A smaller budget stops long tasks early and fails them. Grader Unit tests are strict; a model-graded rubric with a threshold is often kinder, and can be wrong. None of these is cheating. Each is a choice that has to be on the run card before two scores are compared.",
+      "href": "../slides/day1.html#budget-grader"
+    },
+    {
+      "deck": "day1",
+      "id": "cost-per-task",
+      "n": 29,
+      "session": 3,
+      "title": "Divide the cost of a run by the tasks it completed, not by the tasks it tried",
+      "text": "Cost per completed task Divide the cost of a run by the tasks it completed, not by the tasks it tried Run Cost Per completed task X: 3 attempts, 2.4M tokens, 48 done SAR 28.80 SAR 0.60 Y: 1 attempt, 0.9M tokens, 36 done SAR 10.80 SAR 0.30 Synthetic, at SAR 12 per million tokens. Computed by labs/_tools/slide_numbers.py. The higher score can cost twice as much per finished task. Put both on the same line of the note.",
+      "href": "../slides/day1.html#cost-per-task"
+    },
+    {
+      "deck": "day1",
+      "id": "one-rule",
+      "n": 30,
+      "session": 3,
+      "title": "Rescore one run on the other's rules, one rule at a time",
+      "text": "Method Rescore one run on the other's rules, one rule at a time 0 · Reproduce the published number from the log → 1 · Attempts keep the first try only → 2 · Credit count finished only → 3 · Denominator all tasks, with the excluded ones bounded What is left after the last step is what the logs cannot explain: harness, budget, grader, build. Say so.",
+      "href": "../slides/day1.html#one-rule"
+    },
+    {
+      "deck": "day1",
+      "id": "check-comparability",
+      "n": 31,
+      "session": 3,
+      "title": "What do you do first?",
+      "text": "Checkpoint What do you do first? Run 1 reports 70% with the best of five attempts. Run 2 reports 48% with one attempt. Same model, same tasks, same grader. What do you do before comparing them? Average the two and report 59% Trust run 2, since vendors inflate scores Rerun both with a larger token budget Rescore run 1 on its first attempt only",
+      "href": "../slides/day1.html#check-comparability"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-3",
+      "n": 32,
+      "session": 3,
+      "title": "Comparability checklist for a harness change",
+      "text": "Lab 1.3 · 45 min Comparability checklist for a harness change Two published results for one model on one agent benchmark: a checklist of what changed, a rescoring and the cost per completed task. AI as a tutor. D1_3_comparability.html Read the two run cards side by side 7 min Fill the checklist: what differs in each factor 10 min Rescore the vendor's log on the tracker's rules, one factor at a time 12 min Compute the cost per completed task of each run 8 min Write what the two results can and cannot say together 8 min ✱ Stretch: Which differences cannot be checked from the logs? Write the three questions to send Vendor A.",
+      "href": "../slides/day1.html#lab-1-3"
+    },
+    {
+      "deck": "day1",
+      "id": "s4",
+      "n": 33,
+      "session": 4,
+      "title": "Claims about use and value",
+      "text": "Session 4 Claims about use and value State for any adoption figure its unit, denominator, time window and whether it was reported or measured Read a randomised pilot's effect with its interval next to what participants reported List what a model or system card leaves out before quoting it in a brief 04",
+      "href": "../slides/day1.html#s4"
+    },
+    {
+      "deck": "day1",
+      "id": "debrief-1-3",
+      "n": 34,
+      "session": 4,
+      "title": "Retries and the threshold explain most of the 24 points",
+      "text": "Lab 1.3 debrief Retries and the threshold explain most of the 24 points Vendor log, rescored Rate Vendor's rules (best of 3, score of 0.8 or more) 61.7% First attempt only 51.7% And finished only 45.0% Tracker, on the same 120 tasks 41.7% Tracker, on the 30 excluded tasks 23.3% Cost per completed task: SAR 1.77 on the vendor's run, SAR 0.86 on the tracker's.",
+      "href": "../slides/day1.html#debrief-1-3"
+    },
+    {
+      "deck": "day1",
+      "id": "denominators",
+      "n": 35,
+      "session": 4,
+      "title": "Every adoption figure is a fraction: read the bottom first",
+      "text": "Adoption figures Every adoption figure is a fraction: read the bottom first Organisational adoption 88% US workers using generative AI for work 41% US firms using AI in any business function 18% Sources: AI Index 2026 (organisational adoption); Federal Reserve FEDS Note, 3 April 2026 (worker survey to November 2025; Census business survey, year-end 2025).",
+      "href": "../slides/day1.html#denominators"
+    },
+    {
+      "deck": "day1",
+      "id": "wording-window",
+      "n": 36,
+      "session": 4,
+      "title": "When a survey changes its question, the figure changes with it",
+      "text": "Wording and windows When a survey changes its question, the figure changes with it about 10% used AI in \"producing goods or services\" (old wording) about 18% used AI in \"any of its business functions\" (from November 2025) US Census Bureau business survey, as reported by the Federal Reserve FEDS Note of 3 April 2026. Four things to state: the unit, the denominator, the time window, and whether it was reported or measured.",
+      "href": "../slides/day1.html#wording-window"
+    },
+    {
+      "deck": "day1",
+      "id": "self-report",
+      "n": 37,
+      "session": 4,
+      "title": "People can feel faster while a trial measures them slower",
+      "text": "Self-report against measurement People can feel faster while a trial measures them slower -24% time developers forecast before -20% time they believed after +19% time measured with AI allowed A randomised trial of 16 experienced open-source developers on 246 tasks, early 2025. Source: Becker et al. 2025.",
+      "href": "../slides/day1.html#self-report"
+    },
+    {
+      "deck": "day1",
+      "id": "why-randomise",
+      "n": 38,
+      "session": 4,
+      "title": "Without a control group, everything that changed is credited to the tool",
+      "text": "Controlled studies Without a control group, everything that changed is credited to the tool Assign at random half get the tool, half do not → Measure both the same outcome, from the same system → Compare the difference between groups, with its interval Both groups usually improve. A quieter month, practice, attention: the control group absorbs it, so the difference is what the tool added.",
+      "href": "../slides/day1.html#why-randomise"
+    },
+    {
+      "deck": "day1",
+      "id": "cards-omit",
+      "n": 39,
+      "session": 4,
+      "title": "Read a card for what it leaves out as much as for what it says",
+      "text": "Model and system cards Read a card for what it leaves out as much as for what it says Model cards were proposed to report intended use and evaluation across conditions and groups Check the card for: run settings, attempts, subsets, the grader, who ran the evaluation Check languages: is Arabic tested, or only mentioned? Check the date: which build was evaluated? Silence is information A card that gives a score without its settings has told you the claim cannot yet be compared.",
+      "href": "../slides/day1.html#cards-omit"
+    },
+    {
+      "deck": "day1",
+      "id": "shows-asserts",
+      "n": 40,
+      "session": 4,
+      "title": "Separate what the evidence shows from what the claim asserts",
+      "text": "The evidence brief Separate what the evidence shows from what the claim asserts Part of the brief What goes in it The claim Quoted exactly, with who made it and where What it shows The result, on which tasks, under which rules What it asserts beyond that The jump from the result to the headline Uncertainty and coverage Interval or sample size; tasks and languages left out The settling test The one test that would confirm or refute it",
+      "href": "../slides/day1.html#shows-asserts"
+    },
+    {
+      "deck": "day1",
+      "id": "settling-test",
+      "n": 41,
+      "session": 4,
+      "title": "Name a test specific enough that someone could run it next week",
+      "text": "The settling test Name a test specific enough that someone could run it next week Too vague \"More evaluation is needed.\" \"Test it on real data.\" Specific \"One attempt per task on 200 of our Arabic and English documents, every check passed, against the current process, with the interval reported.\" A good test names the items, the rule for success, the comparison and the number of items it needs.",
+      "href": "../slides/day1.html#settling-test"
+    },
+    {
+      "deck": "day1",
+      "id": "check-self-report",
+      "n": 42,
+      "session": 4,
+      "title": "Which statement does the evidence support?",
+      "text": "Checkpoint Which statement does the evidence support? Staff at a firm say an assistant saves them 30% of their time. A randomised trial at the same firm measured a 3-point saving, with a 95% interval of -4 to 10 points. Which statement is supported? Staff save about 30%, since they know their own work The measured saving is small and may be zero; staff perceive more The trial failed, because its result disagrees with the staff survey The true saving lies between the two, at about 16%",
+      "href": "../slides/day1.html#check-self-report"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-4",
+      "n": 43,
+      "session": 4,
+      "title": "Reconciling three adoption figures",
+      "text": "Lab 1.4 · 45 min Reconciling three adoption figures Recompute 91%, 54% and 19% from their sources, say what each counts, and set a randomised pilot against self-reports. AI as a tutor. D1_4_adoption.html Read the three figures and their sources in the board paper 5 min Recompute each figure from its source 12 min Fill the reconciliation: unit, denominator, window, reported or measured 10 min Compute the pilot's effect with its interval and set it beside the self-reported saving 12 min Rewrite the board paper's sentence 6 min ✱ Stretch: Propose the one adoption figure the board should track each quarter, with its denominator and window.",
+      "href": "../slides/day1.html#lab-1-4"
+    },
+    {
+      "deck": "day1",
+      "id": "debrief-1-4",
+      "n": 44,
+      "session": 4,
+      "title": "91%, 54% and 19% count different things, and the pilot did not show a saving",
+      "text": "Lab 1.4 debrief 91%, 54% and 19% count different things, and the pilot did not show a saving Figure What it counts 91% firms that answered a tool vendor's survey and ever tried AI 54% staff who answered the pulse and said yes; 28% of all staff 19% all staff, approved assistant, a session in each of four weeks Pilot -5.0 points (95% interval -12.4 to 2.5); self-reported 27%",
+      "href": "../slides/day1.html#debrief-1-4"
+    },
+    {
+      "deck": "day1",
+      "id": "wrap-up",
+      "n": 45,
+      "session": 4,
+      "title": "Three things to keep",
+      "text": "Day 1 · wrap-up Three things to keep Ask what is counted Partial credit or finished tasks; which items, attempts, grader and denominator. Ask how sure A gap comes with its interval; a rank with its ties; \"not shown\" is not \"equal\". Ask what would settle it Name the test, its items and its rule, and the languages it must cover.",
+      "href": "../slides/day1.html#wrap-up"
+    },
+    {
+      "deck": "day1",
+      "id": "next",
+      "n": 46,
+      "session": 4,
+      "title": "The scenario check, then your evidence brief",
+      "text": "Next The scenario check, then your evidence brief 30 minutes, without AI: eight short claims, one question each Then an hour for the brief, on a claim assigned to you in the room For the brief, not the check, you may reuse your four lab workbooks",
+      "href": "../slides/day1.html#next"
+    },
+    {
+      "deck": "capstone",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Scenario check and evidence brief",
+      "text": "SDAIA Academy · Reading AI Evidence: Benchmarks, Claims and Statistics Scenario check and evidence brief Capstone: The end of the day: a 30-minute scenario check without AI, then 60 minutes for the brief: the claim assigned (5), drafting (40), two written questions on the brief (10), submission and changeover (5) Data & AI Foundations Track1 teaching day + capstone dayFND-AIC-103",
+      "href": "../slides/capstone.html#title"
+    },
+    {
+      "deck": "capstone",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "The scenario check, then the evidence brief",
+      "text": "The end of the day The scenario check, then the evidence brief Scenario check eight short claims, without AI, on paper The evidence brief a claim assigned in the room, read against its card Two questions and hand-in written answers on your own brief, then the link",
+      "href": "../slides/capstone.html#agenda"
+    },
+    {
+      "deck": "capstone",
+      "id": "weights",
+      "n": 3,
+      "session": 0,
+      "title": "Two parts, and two conditions to pass",
+      "text": "How the course is assessed Two parts, and two conditions to pass Part Weight Supervised AI-off scenario check on eight claims 40% Evidence brief 60% Passing: 70% overall and at least 50% on the scenario check. Authenticity: the brief is started in class on a claim assigned that day, and you answer two questions on it. Certificate: completion with assessed work.",
+      "href": "../slides/capstone.html#weights"
+    },
+    {
+      "deck": "capstone",
+      "id": "scenario-rules",
+      "n": 4,
+      "session": 0,
+      "title": "Eight short claims, one question each",
+      "text": "Scenario check · without AI Eight short claims, one question each What you get A paper with eight claims like the ones of today: a score, a gap, two runs, an adoption figure. What you may use Paper, a pen and a basic calculator. No laptop, phone or AI tool. What is asked The reading a careful analyst would write: what is counted, how sure, what is missing. The practice page of the course has questions of the same kind.",
+      "href": "../slides/capstone.html#scenario-rules"
+    },
+    {
+      "deck": "capstone",
+      "id": "scenario-timer",
+      "n": 5,
+      "session": 0,
+      "title": "Eight claims · 25 min",
+      "text": "Scenario check Eight claims · 25 min Without AI. Write your name on the paper.",
+      "href": "../slides/capstone.html#scenario-timer"
+    },
+    {
+      "deck": "capstone",
+      "id": "brief-task",
+      "n": 6,
+      "session": 0,
+      "title": "One page on the claim you are given, read against its card",
+      "text": "The evidence brief One page on the claim you are given, read against its card Quote the claim; say what the evidence shows Name what the claim asserts beyond it What the card leaves out, and the uncertainty The test that would settle it Sources, and any AI assistance, disclosed What you build on labs/files/capstone/brief_template.md, the card you are given, and your four lab workbooks. AI-full for finding sources, with every number traced to its original. Public material only.",
+      "href": "../slides/capstone.html#brief-task"
+    },
+    {
+      "deck": "capstone",
+      "id": "rubric",
+      "n": 7,
+      "session": 0,
+      "title": "Five criteria, 100 points",
+      "text": "How the brief is marked · 60% of the course Five criteria, 100 points Shows, kept apart from asserts 25 Comparability and scoring from the card 20 Uncertainty stated 20 The settling test, specific enough to run 20 Honest reporting, sources and AI disclosed 15",
+      "href": "../slides/capstone.html#rubric"
+    },
+    {
+      "deck": "capstone",
+      "id": "drafting",
+      "n": 8,
+      "session": 0,
+      "title": "Drafting · 40 min",
+      "text": "The evidence brief Drafting · 40 min One page, from the template.",
+      "href": "../slides/capstone.html#drafting"
+    },
+    {
+      "deck": "capstone",
+      "id": "two-questions",
+      "n": 9,
+      "session": 0,
+      "title": "Two written questions on your own brief",
+      "text": "Authenticity · without AI Two written questions on your own brief Question 1 About your evidence: a line of the card, or a number you computed. Question 2 About a change: a different rule, or the size of your settling test.",
+      "href": "../slides/capstone.html#two-questions"
+    },
+    {
+      "deck": "capstone",
+      "id": "submit",
+      "n": 10,
+      "session": 0,
+      "title": "A link to a public repository with your brief",
+      "text": "Hand-in · 5 min A link to a public repository with your brief A public GitHub repository holding brief.md and the workbook behind any number you computed Public material only: no file from your own organisation Hand in the link, with your two written answers",
+      "href": "../slides/capstone.html#submit"
+    },
+    {
+      "deck": "capstone",
+      "id": "review",
+      "n": 11,
+      "session": 0,
+      "title": "What the briefs showed",
+      "text": "The trainer's review What the briefs showed Strongest patterns What several briefs did well. Common gaps What most briefs will fix next time. One claim, two readings Where two briefs read the same card differently.",
+      "href": "../slides/capstone.html#review"
+    },
+    {
+      "deck": "capstone",
+      "id": "what-next",
+      "n": 12,
+      "session": 0,
+      "title": "Where to go next",
+      "text": "After the course Where to go next FND-AIC-101 How Machine Learning Works: the metrics behind a score, and drafting a model card yourself FND-AIC-102 How Language Models Work: tokens, sampling and the failure modes behind a model's answers At work: the next AI figure in a paper you read, checked for unit, denominator, rules and interval",
+      "href": "../slides/capstone.html#what-next"
+    },
+    {
+      "deck": "capstone",
+      "id": "thanks",
+      "n": 13,
+      "session": 0,
+      "title": "Thank you",
+      "text": "SDAIA Academy Thank you Reading AI Evidence: Benchmarks, Claims and Statistics",
+      "href": "../slides/capstone.html#thanks"
+    }
+  ]
+}

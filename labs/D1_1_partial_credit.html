@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.1 · Partial credit against completed tasks · Reading AI Evidence: Benchmarks, Claims and Statistics</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_1_partial_credit.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day1.html#lab-1-1">Back to the slides</a></nav></div>
+<span class="tag">Lab 1.1</span>
+<h1>Partial credit against completed tasks</h1>
+<p>Rescore Vendor A's 40-task agent log as finished tasks and by task length. AI-off.</p>
+<div class="meta"><span>45 minutes</span><span>Day 1</span><span>Session 1: What a benchmark score counts</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.1">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Vendor A tells Najaib's procurement lead that its document agent "scores 81% on your own task suite". By the end you can say what that 81% counts, how many documents the agent actually finished, and up to what length of task it finishes most of them.</p>
+  </div>
+
+  <div class="callout warn"><b>AI-off.</b> Work this lab with the spreadsheet only: no chat assistant, no AI feature of the spreadsheet. The point is to see the numbers move under your own formulas.</div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="files/D1_1_workbook.xlsx">D1_1_workbook.xlsx</a>: the log on the <code>data</code> sheet and a <code>work</code> sheet with one labelled cell per quantity</li>
+    <li>or the raw log, <a href="files/agent_runs.csv">agent_runs.csv</a>, in any spreadsheet</li>
+    <li>the case in one page: <a href="files/case_brief.md">case_brief.md</a></li>
+  </ul>
+
+  <div class="step">
+    <h3>Read the vendor's claim and the columns of the log <span class="min">5 min</span></h3>
+    <p>The log has one row per task: <code>clerk_minutes</code> is how long an experienced Najaib clerk takes to do the task by hand; each task has five checks (fields filled, totals right, codes valid and so on), and <code>checks_passed</code> says how many the agent's document passed. Write down, before computing anything, what you think "81%" is a percentage of.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the share of checks passed per task and its average <span class="min">8 min</span></h3>
+    <p>Fill a column with <code>checks_passed / checks_total</code> for every task, then average it in the <code>work</code> sheet. Compare your average with the vendor's figure.</p>
+  </div>
+
+  <div class="step">
+    <h3>Mark the finished tasks and compute the finished rate <span class="min">8 min</span></h3>
+    <p>A document a clerk must still correct is not finished. Fill a column with 1 when every check passed and 0 otherwise (<code>=IF(E2=D2,1,0)</code>), then compute the share of finished tasks.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the finished rate in each band of clerk minutes <span class="min">10 min</span></h3>
+    <p>Use five bands: 2 to 5, 6 to 15, 16 to 30, 31 to 60 and 61 to 120 minutes. For each, count the tasks and the finished tasks with <code>COUNTIFS</code>, and divide.</p>
+    <table class="t small">
+      <tr><th>Band (clerk minutes)</th><th class="num">Finished rate</th></tr>
+      <tr><td>2 to 5</td><td class="fill"></td></tr>
+      <tr><td>6 to 15</td><td class="fill"></td></tr>
+      <tr><td>16 to 30</td><td class="fill"></td></tr>
+      <tr><td>31 to 60</td><td class="fill"></td></tr>
+      <tr><td>61 to 120</td><td class="fill"></td></tr>
+    </table>
+  </div>
+
+  <div class="step">
+    <h3>Read off the bands that hold the 50% and the 80% horizon <span class="min">6 min</span></h3>
+    <p>The 50% time horizon is the task length at which the agent finishes half the tasks; the 80% horizon, four in five. With five bands you cannot read an exact number: name the longest band whose rate is at or above 50%, and the same for 80%.</p>
+  </div>
+
+  <div class="step">
+    <h3>Write the rescored claim in two sentences <span class="min">8 min</span></h3>
+    <p>Rewrite the vendor's sentence so that a buyer reads what the agent finishes, on which tasks, and what the 81% does and does not mean. Keep the vendor's number and yours apart, and label each.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Weight each task by its clerk minutes: what share of the clerks' working time did the agent deliver as finished documents? Why is it lower than the finished rate?</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Does your average share of checks reproduce the vendor's figure? If not, which column did you divide?</li>
+    <li>Which number would a clerk who must still fix every unfinished document care about?</li>
+    <li>Why does a horizon need tasks grouped by length, and not one overall rate?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The reference numbers and the rescored sentence are in <code>labs/solutions/answer_key.md</code> (section 1.1), computed by <code>labs/solutions/check_all.py</code>; the solution workbook is <code>labs/solutions/D1_1_solution.xlsx</code>. Do not show them before the debrief.</p>
+    <p>Traps: averaging <code>checks_passed</code> without dividing by five; counting a task with four of five checks as finished; reading a horizon from the overall rate. The log is shuffled on purpose: participants must group by length themselves.</p>
+  </details>
+</article>
+<nav class="pager"><span></span><a href="D1_2_interval.html" rel="next">Next lab →</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Reading AI Evidence: Benchmarks, Claims and Statistics<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 6a1e9cf</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T12:03:34Z","version":"2027.1.0","commit":"6a1e9cf"},"course":{"id":"fnd-aic-103","code":"FND-AIC-103","title":"Reading AI Evidence: Benchmarks, Claims and Statistics","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fnd-aic-103/","repo":"SDAIAAcademy/fnd-aic-103","home":"../index.html"},"lab":{"id":"1.1","title":"Partial credit against completed tasks","summary":"Rescore Vendor A's 40-task agent log as finished tasks and by task length. AI-off.","minutes":45,"day":1,"unit":"Day 1","session":1,"deck":"../slides/day1.html#lab-1-1","prev":null,"next":"D1_2_interval.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

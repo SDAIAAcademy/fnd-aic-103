@@ -1,0 +1,456 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T12:03:34Z",
+    "version": "2027.1.0",
+    "commit": "6a1e9cf"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "totals": {
+    "decks": 2,
+    "slides": 59,
+    "words": 4159,
+    "notes": 53,
+    "notes_ratio": 0.9,
+    "activities": 4,
+    "styles": 15,
+    "slide_minutes": null,
+    "components": {
+      "cards": 26,
+      "pills": 0,
+      "callouts": 24,
+      "tables": 12,
+      "code": 0,
+      "tokens": 0,
+      "flows": 4,
+      "stats": 9,
+      "bars": 4,
+      "meters": 0,
+      "agendas": 2,
+      "quizzes": 4,
+      "checklists": 4,
+      "prompts": 0,
+      "chats": 0,
+      "tools": 0,
+      "traces": 0,
+      "ladders": 0,
+      "figures": 0,
+      "matrices": 0,
+      "timers": 3,
+      "columns": 23,
+      "images": 0,
+      "drawings": 0,
+      "fragments": 0
+    },
+    "minutes": 330
+  },
+  "decks": [
+    {
+      "deck": "day1",
+      "kind": "day",
+      "label": "Day 1",
+      "title": "Reading AI evidence",
+      "slides": 46,
+      "words": 3572,
+      "notes": 42,
+      "notes_ratio": 0.91,
+      "activities": 4,
+      "styles": 10,
+      "slide_minutes": null,
+      "components": {
+        "cards": 17,
+        "pills": 0,
+        "callouts": 21,
+        "tables": 11,
+        "code": 0,
+        "tokens": 0,
+        "flows": 4,
+        "stats": 9,
+        "bars": 3,
+        "meters": 0,
+        "agendas": 1,
+        "quizzes": 4,
+        "checklists": 4,
+        "prompts": 0,
+        "chats": 0,
+        "tools": 0,
+        "traces": 0,
+        "ladders": 0,
+        "figures": 0,
+        "matrices": 0,
+        "timers": 0,
+        "columns": 19,
+        "images": 0,
+        "drawings": 0,
+        "fragments": 0
+      },
+      "minutes": 330,
+      "sessions": [
+        {
+          "n": 1,
+          "label": "Session 1",
+          "title": "What a benchmark score counts",
+          "slides": 10,
+          "words": 818,
+          "notes": 9,
+          "notes_ratio": 0.9,
+          "activities": 1,
+          "styles": 3,
+          "slide_minutes": null,
+          "components": {
+            "cards": 2,
+            "pills": 0,
+            "callouts": 4,
+            "tables": 2,
+            "code": 0,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 2,
+            "bars": 1,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 1,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 0,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 5,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 85,
+          "lab_minutes": 45
+        },
+        {
+          "n": 2,
+          "label": "Session 2",
+          "title": "A gain or sampling noise",
+          "slides": 9,
+          "words": 754,
+          "notes": 8,
+          "notes_ratio": 0.89,
+          "activities": 1,
+          "styles": 0,
+          "slide_minutes": null,
+          "components": {
+            "cards": 3,
+            "pills": 0,
+            "callouts": 5,
+            "tables": 3,
+            "code": 0,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 0,
+            "bars": 0,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 1,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 0,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 4,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 80,
+          "lab_minutes": 45
+        },
+        {
+          "n": 3,
+          "label": "Session 3",
+          "title": "Same benchmark, different result",
+          "slides": 10,
+          "words": 767,
+          "notes": 9,
+          "notes_ratio": 0.9,
+          "activities": 1,
+          "styles": 4,
+          "slide_minutes": null,
+          "components": {
+            "cards": 3,
+            "pills": 0,
+            "callouts": 6,
+            "tables": 3,
+            "code": 0,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 2,
+            "bars": 1,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 1,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 0,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 3,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 80,
+          "lab_minutes": 45
+        },
+        {
+          "n": 4,
+          "label": "Session 4",
+          "title": "Claims about use and value",
+          "slides": 14,
+          "words": 980,
+          "notes": 13,
+          "notes_ratio": 0.93,
+          "activities": 1,
+          "styles": 3,
+          "slide_minutes": null,
+          "components": {
+            "cards": 6,
+            "pills": 0,
+            "callouts": 5,
+            "tables": 3,
+            "code": 0,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 5,
+            "bars": 1,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 1,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 0,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 6,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 85,
+          "lab_minutes": 45
+        }
+      ]
+    },
+    {
+      "deck": "capstone",
+      "kind": "capstone",
+      "label": "Capstone",
+      "title": "Scenario check and evidence brief",
+      "slides": 13,
+      "words": 587,
+      "notes": 11,
+      "notes_ratio": 0.85,
+      "activities": 0,
+      "styles": 5,
+      "slide_minutes": null,
+      "components": {
+        "cards": 9,
+        "pills": 0,
+        "callouts": 3,
+        "tables": 1,
+        "code": 0,
+        "tokens": 0,
+        "flows": 0,
+        "stats": 0,
+        "bars": 1,
+        "meters": 0,
+        "agendas": 1,
+        "quizzes": 0,
+        "checklists": 0,
+        "prompts": 0,
+        "chats": 0,
+        "tools": 0,
+        "traces": 0,
+        "ladders": 0,
+        "figures": 0,
+        "matrices": 0,
+        "timers": 3,
+        "columns": 4,
+        "images": 0,
+        "drawings": 0,
+        "fragments": 0
+      },
+      "minutes": null,
+      "sessions": []
+    }
+  ],
+  "coverage": [
+    {
+      "id": "LO1",
+      "text": "Explain what a benchmark measures and name threats to its validity, such as contamination, saturation and invalid items, given three public benchmarks and their audit notes",
+      "level": "Awareness",
+      "slides": [
+        "day1#score-is-a-claim",
+        "day1#audits",
+        "day1#contamination",
+        "day1#saturation",
+        "day1#left-out",
+        "day1#pairwise-votes",
+        "capstone#scenario-rules"
+      ],
+      "activities": [],
+      "sessions": [
+        "day1/1"
+      ],
+      "labs": [
+        "1.1"
+      ],
+      "questions": [
+        "q-contamination-fresh-set",
+        "q-saturation-ceiling",
+        "q-construct-narrow",
+        "q-coverage-language"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO2",
+      "text": "Identify why two reported scores are not comparable: partial credit, attempts, harness, token budget or grader, given two published results on one agent benchmark",
+      "level": "Awareness",
+      "slides": [
+        "day1#partial-vs-finished",
+        "day1#time-horizon",
+        "day1#check-partial",
+        "day1#debrief-1-1",
+        "day1#same-model",
+        "day1#factors",
+        "day1#attempts",
+        "day1#budget-grader",
+        "day1#cost-per-task",
+        "day1#one-rule",
+        "day1#check-comparability",
+        "day1#debrief-1-3",
+        "capstone#scenario-rules"
+      ],
+      "activities": [
+        "day1#check-partial-q1",
+        "day1#check-comparability-q1"
+      ],
+      "sessions": [
+        "day1/1",
+        "day1/3"
+      ],
+      "labs": [
+        "1.1",
+        "1.3"
+      ],
+      "questions": [
+        "q-partial-sentence",
+        "q-factors-gap",
+        "q-horizon-meaning",
+        "q-cost-completed"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO3",
+      "text": "Compute an interval for a reported accuracy difference and decide whether it exceeds sampling noise, given per-item scores for two models and a calculation template",
+      "level": "Applied",
+      "slides": [
+        "day1#sampling-noise",
+        "day1#gap-interval",
+        "day1#paired",
+        "day1#overlap-trap",
+        "day1#pairwise-votes",
+        "day1#check-interval",
+        "day1#debrief-1-2",
+        "capstone#scenario-rules"
+      ],
+      "activities": [
+        "day1#check-interval-q1"
+      ],
+      "sessions": [
+        "day1/2"
+      ],
+      "labs": [
+        "1.2"
+      ],
+      "questions": [
+        "q-verdict-small-test",
+        "q-why-paired",
+        "q-interval-small-positive",
+        "q-leaderboard-tie"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO4",
+      "text": "Explain how adoption and productivity figures differ by denominator, time window and self-reported or measured effect, given three adoption statistics and one controlled study",
+      "level": "Awareness",
+      "slides": [
+        "day1#denominators",
+        "day1#wording-window",
+        "day1#self-report",
+        "day1#why-randomise",
+        "day1#check-self-report",
+        "day1#debrief-1-4",
+        "capstone#scenario-rules"
+      ],
+      "activities": [
+        "day1#check-self-report-q1"
+      ],
+      "sessions": [
+        "day1/4"
+      ],
+      "labs": [
+        "1.4"
+      ],
+      "questions": [
+        "q-response-denominator",
+        "q-wording-change",
+        "q-self-report-effect",
+        "q-control-group"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO5",
+      "text": "Draft an evidence brief that separates what a published AI claim shows from what it asserts, using its model card, given a claim assigned on the day",
+      "level": "Applied",
+      "slides": [
+        "day1#cards-omit",
+        "day1#shows-asserts",
+        "day1#settling-test",
+        "capstone#brief-task",
+        "capstone#rubric"
+      ],
+      "activities": [],
+      "sessions": [
+        "day1/4"
+      ],
+      "labs": [
+        "1.4"
+      ],
+      "questions": [
+        "q-shows-line",
+        "q-settling-test",
+        "q-disclose-ai",
+        "q-card-gaps"
+      ],
+      "covered": true
+    }
+  ]
+}

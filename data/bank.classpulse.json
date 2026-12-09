@@ -1,0 +1,857 @@
+{
+  "format": "classpulse-bank",
+  "version": 1,
+  "course": {
+    "name": "Reading AI Evidence: Benchmarks, Claims and Statistics",
+    "los": [
+      {
+        "code": "LO1",
+        "description": "Explain what a benchmark measures and name threats to its validity, such as contamination, saturation and invalid items, given three public benchmarks and their audit notes"
+      },
+      {
+        "code": "LO2",
+        "description": "Identify why two reported scores are not comparable: partial credit, attempts, harness, token budget or grader, given two published results on one agent benchmark"
+      },
+      {
+        "code": "LO3",
+        "description": "Compute an interval for a reported accuracy difference and decide whether it exceeds sampling noise, given per-item scores for two models and a calculation template"
+      },
+      {
+        "code": "LO4",
+        "description": "Explain how adoption and productivity figures differ by denominator, time window and self-reported or measured effect, given three adoption statistics and one controlled study"
+      },
+      {
+        "code": "LO5",
+        "description": "Draft an evidence brief that separates what a published AI claim shows from what it asserts, using its model card, given a claim assigned on the day"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "check-partial-q1",
+      "type": "single",
+      "prompt": "A vendor reports \"an average score of 0.9 on 50 tasks, each graded by 10 checks\". The buyer can only use documents that pass every check. Which figure should the buyer ask for?",
+      "options": [
+        "The same average score, measured on 200 tasks",
+        "The average score weighted by task length",
+        "The share of tasks passing all 10 checks",
+        "The median score across the 50 tasks"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The buyer's decision turns on finished documents, and only the share of tasks with every check passed counts those.",
+      "misconceptions": [
+        "Treats noise as the problem: more tasks narrow the estimate but still count partial credit",
+        "Changes the weighting, not what is counted: a weighted average of partial scores is still partial",
+        "",
+        "A median of partial scores is still a partial score, and says nothing of finished tasks"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000,
+      "slide": 12
+    },
+    {
+      "id": "check-interval-q1",
+      "type": "single",
+      "prompt": "On 200 shared questions, Model B leads Model A by 2 points. The paired 95% interval for the gap is -1.5 to 5.5 points. What goes in the Strategy Office note?",
+      "options": [
+        "Not shown: the gap could be zero, or as large as 5.5",
+        "Model B is better, as the measured gap is positive",
+        "Model A is better, since the interval dips below zero",
+        "The two models are equal, since the interval holds zero"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Zero is inside the interval, so the test cannot tell the models apart, and the upper end says how large the gap might still be.",
+      "misconceptions": [
+        "",
+        "Reads the point estimate alone: a positive gap inside the noise is not evidence of a lead",
+        "Misreads the interval: going below zero means zero is plausible, not that A leads",
+        "Reads not shown as equal: the interval also allows a gap of more than 5 points"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000,
+      "slide": 21
+    },
+    {
+      "id": "check-comparability-q1",
+      "type": "single",
+      "prompt": "Run 1 reports 70% with the best of five attempts. Run 2 reports 48% with one attempt. Same model, same tasks, same grader. What do you do before comparing them?",
+      "options": [
+        "Average the two and report 59%",
+        "Trust run 2, since vendors inflate scores",
+        "Rerun both with a larger token budget",
+        "Rescore run 1 on its first attempt only"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The stated difference is the number of attempts; scoring run 1 on its first attempt puts both runs on one rule.",
+      "misconceptions": [
+        "Averages two different measures: 59% belongs to no rule anyone ran",
+        "Assumes a motive: both can be honest, because the rules differ",
+        "Changes a factor that is not the stated difference, and leaves attempts unequal",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000,
+      "slide": 31
+    },
+    {
+      "id": "check-self-report-q1",
+      "type": "single",
+      "prompt": "Staff at a firm say an assistant saves them 30% of their time. A randomised trial at the same firm measured a 3-point saving, with a 95% interval of -4 to 10 points. Which statement is supported?",
+      "options": [
+        "Staff save about 30%, since they know their own work",
+        "The measured saving is small and may be zero; staff perceive more",
+        "The trial failed, because its result disagrees with the staff survey",
+        "The true saving lies between the two, at about 16%"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The randomised trial measures the effect against a control group, and its interval includes zero; the survey measures what staff believe.",
+      "misconceptions": [
+        "Takes perception as measurement: people misjudge their own speed, sometimes in the wrong direction",
+        "",
+        "Treats the disagreement as a failure: the trial is the stronger design, and the gap is the finding",
+        "Averages a perception and a measurement as if they measured the same thing"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000,
+      "slide": 42
+    },
+    {
+      "id": "q-contamination-fresh-set",
+      "type": "single",
+      "prompt": "A model scores 97% on a public benchmark released four years ago, and 71% on 500 new items written last month in the same style and at the same difficulty. What is the most likely reading?",
+      "options": [
+        "The new items are harder, so a drop of this size is expected",
+        "The old benchmark leaked into training, so it measured recall",
+        "The new items must contain more errors than the old benchmark",
+        "Sampling noise on 500 items explains a 26-point gap"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Items matched in style and difficulty should give a similar score; a large drop on fresh items points to contamination of the public set.",
+      "misconceptions": [
+        "The new set was written to match the old difficulty, so harder items are not the explanation",
+        "",
+        "Nothing points to errors in the new items; the audit design compares matched sets",
+        "On 500 items the noise is a few points, far below 26"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-saturation-ceiling",
+      "type": "single",
+      "prompt": "On one benchmark, the ten leading models all score between 96% and 98%. A vendor says its model leads by one point. What is the main concern?",
+      "options": [
+        "A one-point lead proves the model is the strongest",
+        "The benchmark is too hard to separate the models",
+        "Near the ceiling, a point is mostly noise and bad items",
+        "One point is a large lead at this high level of the scale"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A saturated benchmark no longer separates the leaders: the remaining gaps sit within noise and the benchmark's own invalid items.",
+      "misconceptions": [
+        "Reads a ceiling gap as skill: at 97% the test has little room left to show a difference",
+        "Turns saturation upside down: the problem is that the test is too easy for the leaders",
+        "",
+        "Treats small gaps near the top as more meaningful, when they are less"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-construct-narrow",
+      "type": "tf",
+      "prompt": "A benchmark whose every item was checked by experts can still be a poor measure of what a buyer needs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Correct items do not make the construct match the use: a clean test of the wrong skill still misleads.",
+      "misconceptions": [
+        "",
+        "Equates valid items with a valid measure for this use: the tasks and languages can still differ from the buyer's"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-coverage-language",
+      "type": "single",
+      "prompt": "A procurement note quotes a model's score on an English multiple-choice benchmark as evidence that it will answer Arabic customer emails well. Which threat to validity does the note ignore?",
+      "options": [
+        "Contamination of the benchmark's own items",
+        "Saturation near the top of the scale",
+        "Sampling noise in the reported score",
+        "Coverage: a different language and task"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The benchmark measures a different task in a different language, so its score says little about Arabic customer emails.",
+      "misconceptions": [
+        "Contamination is about training leaks; the problem here is that the test does not cover the use",
+        "Saturation concerns separating leaders, not whether the test fits Arabic emails",
+        "Noise concerns the precision of the score, not whether it measures the right thing",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-partial-sentence",
+      "type": "single",
+      "prompt": "An agent's log shows an average rubric score of 0.85 across 60 tasks, and 40% of the tasks fully completed. Which sentence is accurate?",
+      "options": [
+        "It finishes 40% of the tasks and gets part of the way on the rest",
+        "It finishes 85% of the tasks, judged by the rubric used in the log",
+        "It finishes 60% of the tasks once partial credit is counted",
+        "It finishes most tasks, because the average is above 0.8"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The average rubric score is partial credit; only the 40% counts tasks with nothing left to fix.",
+      "misconceptions": [
+        "",
+        "Reads an average partial score as a share of finished tasks",
+        "Invents a figure: no rule in the log gives 60%",
+        "Treats a high average as proof that most tasks are finished; many partial scores can average 0.85"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-factors-gap",
+      "type": "multi",
+      "prompt": "Two published results for the same model build on the same agent benchmark: 58% (best of four attempts, model-graded rubric with a 0.8 threshold) and 33% (one attempt, unit tests). Select every factor that could raise the first score without any change in the model.",
+      "options": [
+        "The four attempts with the best one counted",
+        "The rubric grader and its 0.8 threshold",
+        "The name of the benchmark used in each run",
+        "The release of the model that each run tested"
+      ],
+      "key": {
+        "indices": [
+          0,
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Best-of-four and a lenient threshold both raise a score; the benchmark and the build are the same in both runs.",
+      "misconceptions": [
+        "",
+        "",
+        "The benchmark is the same in both runs, so its name explains nothing",
+        "The prompt says the build is the same, so the release cannot explain the gap"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-horizon-meaning",
+      "type": "tf",
+      "prompt": "If an agent's 50% time horizon is one hour, it completes most one-hour tasks reliably.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At its 50% horizon an agent succeeds about half the time; reliable success sits at much shorter tasks, which the 80% horizon describes.",
+      "misconceptions": [
+        "Reads the 50% horizon as a reliability guarantee, when it marks the length where success is a coin toss",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-cost-completed",
+      "type": "single",
+      "prompt": "Run A costs SAR 40 in tokens and completes 50 tasks. Run B costs SAR 18 and completes 30 tasks. Which run is cheaper per completed task?",
+      "options": [
+        "Run A, since it completes more of the tasks",
+        "Run B, at SAR 0.60 against SAR 0.80 for A",
+        "Both runs cost the same per completed task",
+        "Run A, since its total cost covers more work"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "SAR 40 / 50 = SAR 0.80 and SAR 18 / 30 = SAR 0.60, so B is cheaper per completed task.",
+      "misconceptions": [
+        "Compares completed counts, not cost per completed task",
+        "",
+        "Skips the division: the two ratios differ by 20 halalas",
+        "Compares totals: a larger bill is not a lower unit cost"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-verdict-small-test",
+      "type": "single",
+      "prompt": "On 150 shared items, Model A scores 82% and Model B 85%. The paired standard error of the 3-point gap is 2.0 points. What is the verdict?",
+      "options": [
+        "B is better by 3 points on this test",
+        "A is better once the noise is counted",
+        "The two models are equal on this test",
+        "Not shown: about -0.9 to 6.9 points"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The 95% interval is 3 ± 1.96 × 2.0, about -0.9 to 6.9 points: zero is inside, so the test cannot tell them apart.",
+      "misconceptions": [
+        "Reads the point estimate without its interval",
+        "Misreads an interval that touches negative values as a lead for A",
+        "Reads \"not shown\" as \"equal\", though a gap near 7 points is also inside",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-why-paired",
+      "type": "single",
+      "prompt": "Why is a paired interval usually narrower than an unpaired one when both models answered the same items?",
+      "options": [
+        "Pairing removes the difficulty both models share on each item",
+        "Pairing doubles the number of items that stand behind the interval",
+        "Pairing drops the items on which the two models disagree",
+        "Pairing replaces the 1.96 multiplier with a smaller one"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A hard item is hard for both models; comparing item by item cancels that shared part, which the unpaired formula counts as noise.",
+      "misconceptions": [
+        "",
+        "The number of items stays the same; pairing changes what is compared, not how many",
+        "The disagreeing items are exactly the ones that carry the information about the gap",
+        "The multiplier stays 1.96 for a 95% interval"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-interval-small-positive",
+      "type": "tf",
+      "prompt": "If the 95% interval of a gap is 0.2 to 6.0 points, the gap is larger than sampling noise but could be very small.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Zero is outside the interval, so the gap exceeds noise; its lower end, 0.2 points, says it could be trivial.",
+      "misconceptions": [
+        "",
+        "Treats \"excludes zero\" as \"large\": the lower end of the interval is part of the verdict"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-leaderboard-tie",
+      "type": "single",
+      "prompt": "A pairwise-vote leaderboard shows Model X at 1,251 (95% interval ± 8) and Model Y at 1,247 (± 7). Which statement does it support?",
+      "options": [
+        "X is ahead of Y, since its rating is higher",
+        "Y is ahead once the intervals are counted",
+        "On this evidence the two cannot be told apart",
+        "X is ahead by four points of skill on any task"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A 4-point gap is smaller than the noise in either rating, so the ranking between them is not shown.",
+      "misconceptions": [
+        "Reads the order of the ratings without their intervals",
+        "Reverses the order with no evidence for it",
+        "",
+        "Treats a vote-based rating gap as a skill gap that holds on every task"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-response-denominator",
+      "type": "single",
+      "prompt": "A survey reports that 70% of respondents use AI every week. It was sent to 900 staff and 150 answered. What do you ask first?",
+      "options": [
+        "How the 150 who answered differ from the 750 who did not",
+        "Whether 70% is higher than last year's published figure",
+        "Which AI tools the respondents named in the survey",
+        "Whether the word \"weekly\" was defined in the survey's question"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only one in six answered; if users answered more readily, 70% of respondents can be far above the share of all staff.",
+      "misconceptions": [
+        "",
+        "Compares with last year before knowing what this year's figure counts",
+        "Asks about tools before settling the denominator",
+        "A fair question, but second: who answered matters more than a definition when five in six did not"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-wording-change",
+      "type": "single",
+      "prompt": "A board paper says AI use among firms \"rose from 10% to 18% in one quarter\". In that quarter the survey changed its question from \"producing goods or services\" to \"any business function\". What is the best reading?",
+      "options": [
+        "Use nearly doubled across firms within a single quarter",
+        "The new question asks about less, so use fell",
+        "Much of the rise may come from the new wording",
+        "The two figures can be averaged to about 14%"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A broader question counts more firms as users, so the two figures measure different things.",
+      "misconceptions": [
+        "Reads two different questions as one series",
+        "Reverses the change: \"any business function\" is broader, not narrower",
+        "",
+        "Averages two measures of different things"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-self-report-effect",
+      "type": "tf",
+      "prompt": "A time saving that users of a tool report about themselves is a measured productivity effect.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A self-report measures perception; an effect needs a measured outcome compared with a control group.",
+      "misconceptions": [
+        "Treats what people say about their speed as a measurement of it; trials have found the two pointing in opposite directions",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-control-group",
+      "type": "single",
+      "prompt": "In a randomised pilot, documents got 8% faster in the group with the tool and 6% faster in the group without it. What is the effect of the tool?",
+      "options": [
+        "8%, the change in the group with the tool",
+        "About 2 points, the difference between groups",
+        "14%, the two improvements added together as one",
+        "6%, the change in the group without the tool"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Both groups improved; the control group absorbs what would have happened anyway, so the tool added the difference.",
+      "misconceptions": [
+        "Credits the tool with the improvement both groups shared",
+        "",
+        "Adds two changes that overlap instead of subtracting",
+        "Reports the control group's change, which is what happened without the tool"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-shows-line",
+      "type": "single",
+      "prompt": "A launch note says \"our agent handles your whole month-end close\". Its system card reports 64% on a 30-task English benchmark of single reconciliation steps, best of three attempts. Which sentence belongs under \"What it shows\"?",
+      "options": [
+        "The agent handles a whole month-end close for most firms today",
+        "The agent handles 64% of a month-end close end to end",
+        "The agent works on Arabic and English financial records",
+        "It solved 64% of 30 English steps, best of three attempts"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "\"What it shows\" restates the result exactly: its tasks, language and rule. The headline's jump to a whole close belongs under what it asserts.",
+      "misconceptions": [
+        "Repeats the assertion, not the evidence",
+        "Turns single steps into a share of a whole process",
+        "Adds a language the card did not test",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-settling-test",
+      "type": "single",
+      "prompt": "Which is a settling test for the claim \"Model Q is better than Model P for our Arabic contracts\"?",
+      "options": [
+        "Ask the vendor for more examples of Arabic output from Q",
+        "Check which of the two ranks higher on a public leaderboard today",
+        "Score both, one attempt each, on 300 of our Arabic contracts",
+        "Agree that more evaluation is needed before any decision"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A settling test names the items, the rule, the comparison and the size; the other options gather no comparable evidence.",
+      "misconceptions": [
+        "Vendor examples are selected and not compared with P",
+        "A public leaderboard does not use these contracts and may not use Arabic",
+        "",
+        "Names no test that anyone could run"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-disclose-ai",
+      "type": "tf",
+      "prompt": "A brief may leave out that an AI tool helped find its sources, as long as every number is traced to its original.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Tracing numbers and disclosing AI assistance are separate duties of honest reporting; the brief does both.",
+      "misconceptions": [
+        "Treats tracing as a substitute for disclosure; the reader is owed both",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    },
+    {
+      "id": "q-card-gaps",
+      "type": "multi",
+      "prompt": "A system card gives \"71% on an agent benchmark\" with no run settings and says the model \"supports Arabic\". Select what belongs in the brief's line on what the card leaves out.",
+      "options": [
+        "The attempts, grader and budget behind the 71%",
+        "Any Arabic result, since support is only stated",
+        "The city where the vendor has its headquarters and offices",
+        "The name of the model that the card describes"
+      ],
+      "key": {
+        "indices": [
+          0,
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Missing settings make the score impossible to compare, and a stated language is not a tested one.",
+      "misconceptions": [
+        "",
+        "",
+        "The vendor's location says nothing about the evidence",
+        "The card does name the model, so it is not missing"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796817814000,
+      "updatedAt": 1796817814000
+    }
+  ]
+}

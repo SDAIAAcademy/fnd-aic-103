@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Reading AI evidence · Reading AI Evidence: Benchmarks, Claims and Statistics</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Reading AI Evidence: Benchmarks, Claims and Statistics" data-track="foundations" data-day="Day 1">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Reading AI Evidence: Benchmarks, Claims and Statistics</div>
+  <h1>Reading AI evidence</h1>
+  <p class="lead mt">Day 1: Four sessions with a 45-minute lab each, after 60 minutes of guided pre-reading</p>
+  <div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>1 teaching day + capstone day</span><span>4 sessions · 4 labs</span><span>FND-AIC-103</span></div>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask: "Who has had to decide something at work because of an AI number: a score, a ranking, a survey?" Collect two examples on the board; you will come back to them at the end.</p><p>The rhythm: four sessions of concepts and a 45-minute lab each, then a 30-minute scenario check without AI, then an hour for the evidence brief. Breaks are yours to call (press B).</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Reading AI evidence</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · What a benchmark score counts</b><small>Construct, items and scoring; contamination, saturation and audits; partial credit against finished tasks; 50% and 80% time horizons</small></div></div><div class="item"><div><b>Session 2 · A gain or sampling noise</b><small>Sampling noise in an accuracy; the standard error; an interval for a difference; paired comparisons on shared items; ranks from pairwise votes</small></div></div><div class="item"><div><b>Session 3 · Same benchmark, different result</b><small>Attempts, harness, token budget, grader, task subset and model build; the same model under a different harness; cost per completed task</small></div></div><div class="item"><div><b>Session 4 · Claims about use and value</b><small>Denominators, units, question wording and time windows; self-report against randomised trials; what model and system cards leave out; the evidence brief</small></div></div></div>
+  <aside class="notes"><p>Point out that the sessions follow the evidence a decision meets: what a score counts, whether a gain is noise, whether two scores can be compared, and what use and value figures count.</p></aside>
+</section>
+
+<section class="slide" id="setup" data-label="Before we start" data-n="3">
+  <div class="kicker">Before we start</div>
+  <h2>A spreadsheet, the course files and your three validity notes</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>A spreadsheet</h4><p class="small mb0">Any spreadsheet that opens .xlsx and has COUNTIFS and STDEV. Open <code>labs/files/D1_1_workbook.xlsx</code> to prove it.</p></div>
+    <div class="card c-cyan"><h4>The case</h4><p class="small mb0">Najaib Freight Company's Strategy Office, in <code>labs/files/case_brief.md</code>. Synthetic: roles, not people; labels, not products.</p></div>
+    <div class="card c-purple"><h4>The pre-reading</h4><p class="small mb0">Your validity notes on three public benchmarks. Session 1 starts from them.</p></div>
+  </div>
+  <div class="callout warn mt"><b>AI levels today.</b> Labs 1.1 and 1.2 and the scenario check without AI. Labs 1.3 and 1.4 with AI as a tutor. The brief may use AI to find sources, with every number traced.</div>
+  <aside class="notes"><p>Check one thing per person: the workbook opens and the <code>work</code> sheet is visible. If a laptop has no spreadsheet, install a free spreadsheet application such as LibreOffice Calc before the day, or pair the person with a neighbour; nothing in the labs needs an account.</p><p>Anyone without the pre-reading: give them the 12-minute version during the first lab's opening minutes (the MMLU note only) and pair them with someone who did it.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>What a benchmark score counts</h1>
+  <ul class="bullets outcomes"><li>Name what a benchmark claims to measure and two threats to that claim, with the audit evidence for each</li><li>Rescore an agent run as finished tasks as well as partial credit, and say which one a buyer needs</li><li>Read a 50% and an 80% time horizon from task results grouped by human task length</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="score-is-a-claim" data-lo="LO1" data-n="5" data-session="1">
+  <div class="kicker">What a benchmark is</div>
+  <h2>A benchmark score is a claim about a skill nobody can see directly</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Construct</b>the skill it is meant to measure: "knowledge across subjects", "fixing real code"</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Items</b>the questions or tasks that stand in for it</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Scoring</b>what counts as right: an exact answer, passing tests, a grader's rubric</div>
+  </div>
+  <div class="callout note mt"><b>Validity</b> asks whether a high score really means more of the construct. Each arrow is a place where it can break.</div>
+  <aside class="notes"><p>Say it plainly: nobody measures "reasoning". We measure answers to particular items under particular rules, and then claim something about reasoning. The rest of the session is about where that claim breaks.</p><p>Ask the room for the construct, items and scoring of one benchmark from their notes.</p></aside>
+</section>
+
+<section class="slide" id="audits" data-lo="LO1" data-n="6" data-session="1">
+  <div class="kicker">Your pre-reading</div>
+  <h2>Each audit found a different crack in the claim</h2>
+  <table class="t small">
+    <tr><th>Benchmark</th><th>What the audit found</th></tr>
+    <tr><td>MMLU</td><td>An estimated 6.49% of questions contain errors; 57% of the analysed Virology questions</td></tr>
+    <tr><td>GSM8K</td><td>On a fresh look-alike set, accuracy drops of up to 8%, with several model families overfitting</td></tr>
+    <tr><td>SWE-bench</td><td>Of 1,699 tasks reviewed, 68.3% filtered as underspecified, unfairly tested or otherwise unusable</td></tr>
+  </table>
+  <p class="caption">Sources: Gema et al. 2024; Zhang et al. 2024; the SWE-bench Verified audit, 2024.</p>
+  <aside class="notes"><p>Ask three people to read one validity note each. Name the threat each audit shows: invalid items (MMLU), contamination (GSM8K), invalid items and unfair scoring (SWE-bench). Collect one more threat per benchmark from the room.</p><p>The GSM1k authors also report that many frontier models showed minimal signs of overfitting: keep the finding honest.</p><p>Sources: arxiv.org/abs/2406.04127, arxiv.org/abs/2405.00332, and the SWE-bench Verified audit page listed in the course sources.</p></aside>
+</section>
+
+<section class="slide" id="contamination" data-lo="LO1" data-n="7" data-session="1">
+  <div class="kicker">Contamination</div>
+  <h2>A test that leaked into the training data measures memory</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Public benchmarks sit on the open web, with their answers</li>
+      <li>A model trained on that text can recall items, not solve them</li>
+      <li><b>The test:</b> write fresh items in the same style and difficulty, and compare</li>
+      <li>A drop on the fresh set is the size of the problem</li>
+    </ul>
+    <div class="card c-coral"><h4>What to ask a vendor</h4><p class="small mb0">Was the benchmark's text in the training data? Was the model also scored on items written after its training cut-off, or held privately?</p></div>
+  </div>
+  <aside class="notes"><p>GSM1k is the worked case from the pre-reading: same style, new items, drops of up to 8% for some families. A private or fresh test set is the remedy; Najaib's own task suite is one, if nobody publishes it.</p><p>Sources: arxiv.org/abs/2405.00332.</p></aside>
+</section>
+
+<section class="slide" id="saturation" data-lo="LO1" data-n="8" data-session="1">
+  <div class="kicker">Saturation</div>
+  <h2>When every model scores near the top, the benchmark stops separating them</h2>
+  <div class="bars">
+    <div class="row"><span>MMMU</span><div class="bar c-teal" style="--w:19%"></div><span class="val">+18.8</span></div>
+    <div class="row"><span>GPQA</span><div class="bar c-cyan" style="--w:49%"></div><span class="val">+48.9</span></div>
+    <div class="row"><span>SWE-bench</span><div class="bar c-coral" style="--w:67%"></div><span class="val">+67.3</span></div>
+  </div>
+  <p class="caption">Percentage points gained in the year after each benchmark was introduced in 2023. Source: AI Index 2025.</p>
+  <div class="callout warn mt"><b>A year later:</b> the 2026 AI Index reports SWE-bench Verified "rose from 60% to near 100% in a single year". Near the ceiling, a gap of a point or two is mostly noise and invalid items.</div>
+  <aside class="notes"><p>Two consequences: a saturated benchmark cannot rank the leaders, and the remaining errors are often the benchmark's own invalid items. That is why audits matter more as scores rise.</p><p>Sources: hai.stanford.edu/ai-index/2025-ai-index-report and hai.stanford.edu/ai-index/2026-ai-index-report (top takeaways).</p></aside>
+</section>
+
+<section class="slide" id="left-out" data-lo="LO1" data-n="9" data-session="1">
+  <div class="kicker">Coverage</div>
+  <h2>What a benchmark leaves out is part of its validity</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A benchmark covers only the language its items are written in</li>
+      <li>ArabicMMLU has 14,575 questions in Modern Standard Arabic over 40 tasks, from school exams</li>
+      <li>Its authors report that the top Arabic-centric model scored 62.3%</li>
+      <li>A score in one language is not evidence for another</li>
+    </ul>
+    <div class="card c-navy"><h4>At Najaib</h4><p class="small mb0">Shipment documents arrive in Arabic and English. A note that quotes an English-only score says so in one line.</p></div>
+  </div>
+  <aside class="notes"><p>This is the responsible-use point of the day: honest reporting names the tasks and languages a benchmark does not cover. Dialects and mixed Arabic and English documents are a further gap.</p><p>Sources: arxiv.org/abs/2402.12840.</p></aside>
+</section>
+
+<section class="slide" id="partial-vs-finished" data-lo="LO2" data-n="10" data-session="1">
+  <div class="kicker">Partial credit</div>
+  <h2>Partial credit and finished tasks answer different questions</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">77.5%</div><div class="lbl">average share of checks passed</div></div>
+    <div class="stat center"><div class="big">35%</div><div class="lbl">tasks with every check passed</div></div>
+  </div>
+  <p class="caption">One agent, one log: Najaib's sales desk tried a quoting agent on 20 rate quotes of four checks each (synthetic; computed by labs/_tools/slide_numbers.py).</p>
+  <div class="callout tip mt"><b>Ask which one the decision needs.</b> A quote with one wrong check still goes back to a person.</div>
+  <aside class="notes"><p>Both numbers are true. The first describes how close the agent gets; the second, how often a person can stop. Vendors quote the first because it is larger and moves more smoothly.</p><p>This is a parallel example; the lab uses the documentation team's 40 tasks and its own numbers.</p></aside>
+</section>
+
+<section class="slide" id="time-horizon" data-lo="LO2" data-n="11" data-session="1">
+  <div class="kicker">Time horizons</div>
+  <h2>A time horizon reads success against how long the task takes a person</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><b>50% horizon:</b> the task length, in human time, at which an agent succeeds half the time</li>
+      <li>METR reported in 2025 that it had doubled about every seven months since 2019</li>
+      <li><b>80% horizon:</b> the same at four in five; METR finds it about five times shorter</li>
+      <li>Same model, two horizons: which one fits the job?</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Quote length</th><th class="num">Finished</th></tr>
+      <tr><td>under 10 min</td><td class="num">5 of 6</td></tr>
+      <tr><td>10 to 29 min</td><td class="num">2 of 6</td></tr>
+      <tr><td>30 to 60 min</td><td class="num">0 of 5</td></tr>
+      <tr><td>over 60 min</td><td class="num">0 of 3</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The sales-desk example again, grouped by how long a person takes. Its 50% and 80% horizons both sit in the shortest band. In the lab, participants group 40 tasks into five bands and read both horizons themselves.</p><p>METR's measurements are on software tasks: say so before anyone transfers the doubling time to freight documents.</p><p>Sources: arxiv.org/abs/2503.14499 (abstract and section on the 80% horizon); metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks.</p></aside>
+</section>
+
+<section class="slide" id="check-partial" data-lo="LO2" data-n="12" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which figure should the buyer ask for?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-partial-q1">
+    <p class="lead">A vendor reports "an average score of 0.9 on 50 tasks, each graded by 10 checks". The buyer can only use documents that pass every check. Which figure should the buyer ask for?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats noise as the problem: more tasks narrow the estimate but still count partial credit" data-k="A">The same average score, measured on 200 tasks</div>
+      <div class="opt" data-why="Changes the weighting, not what is counted: a weighted average of partial scores is still partial" data-k="B">The average score weighted by task length</div>
+      <div class="opt" data-ok data-k="C">The share of tasks passing all 10 checks</div>
+      <div class="opt" data-why="A median of partial scores is still a partial score, and says nothing of finished tasks" data-k="D">The median score across the 50 tasks</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The buyer's decision turns on finished documents, and only the share of tasks with every check passed counts those.</div>
+  </div>
+  <aside class="notes"><p>Answer: the share of tasks that passed all checks. If many choose the larger sample, ask: would 200 tasks at 0.9 tell you how many documents need no correction?</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-1" data-auto="lab" data-lab="1.1" data-label="Lab 1.1" data-n="13" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.1 · 45 min</div><h2>Partial credit against completed tasks</h2><p class="lead small">Rescore Vendor A's 40-task agent log as finished tasks and by task length. AI-off.</p><a class="nb" href="../labs/D1_1_partial_credit.html">D1_1_partial_credit.html</a></div><ul class="checklist"><li>Read the vendor's claim and the columns of the log <span class="min">5 min</span></li><li>Compute the share of checks passed per task and its average <span class="min">8 min</span></li><li>Mark the finished tasks and compute the finished rate <span class="min">8 min</span></li><li>Compute the finished rate in each band of clerk minutes <span class="min">10 min</span></li><li>Read off the bands that hold the 50% and the 80% horizon <span class="min">6 min</span></li><li>Write the rescored claim in two sentences <span class="min">8 min</span></li><li class="stretch">✱ Stretch: Weight each task by its clerk minutes: what share of the clerks' working time did the agent deliver finished?</li></ul></div>
+  <aside class="notes"><p>AI-off: spreadsheet only. Walk the room after 10 minutes: the most common slip is averaging checks_passed without dividing by five. At 25 minutes, check that everyone has a finished column before the bands.</p><p>Nobody depends on an earlier lab: the workbook has the log. Reference numbers are in labs/solutions/answer_key.md; keep them for the debrief that opens Session 2.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="14">
+  <div class="kicker">Session 2</div>
+  <h1>A gain or sampling noise</h1>
+  <ul class="bullets outcomes"><li>Compute the standard error and a 95% interval for an accuracy difference between two models</li><li>Use the paired difference when both models answered the same items, and say why it is narrower</li><li>Decide in one line whether a reported gain or a leaderboard rank exceeds its noise</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="debrief-1-1" data-lo="LO2" data-n="15" data-session="2">
+  <div class="kicker">Lab 1.1 debrief</div>
+  <h2>The agent averages 81% of checks and finishes 45% of tasks</h2>
+  <table class="t small">
+    <tr><th>Clerk minutes</th><th class="num">Finished</th></tr>
+    <tr><td>2 to 5</td><td class="num">100%</td></tr>
+    <tr><td>6 to 15</td><td class="num">75%</td></tr>
+    <tr><td>16 to 30</td><td class="num">37.5%</td></tr>
+    <tr><td>31 to 60</td><td class="num">12.5%</td></tr>
+    <tr><td>61 to 120</td><td class="num">0%</td></tr>
+  </table>
+  <div class="callout note mt"><b>Horizons:</b> 50% in the 6 to 15 minute band, 80% in the 2 to 5 minute band. Weighted by clerk time, 11.3% of the work was delivered finished.</div>
+  <aside class="notes"><p>From the lab's reference run (labs/solutions/check_all.py). Ask two participants to read their rescored sentence. Good ones keep the vendor's 81% and label it, then give 45% and the length limit.</p></aside>
+</section>
+
+<section class="slide" id="sampling-noise" data-lo="LO3" data-n="16" data-session="2">
+  <div class="kicker">Sampling noise</div>
+  <h2>Every accuracy carries noise from which items happened to be asked</h2>
+  <table class="t small">
+    <tr><th>Items in the test</th><th class="num">Standard error</th><th class="num">95% margin</th></tr>
+    <tr><td>100</td><td class="num">4.3 pts</td><td class="num">8.5 pts</td></tr>
+    <tr><td>400</td><td class="num">2.2 pts</td><td class="num">4.2 pts</td></tr>
+    <tr><td>1,000</td><td class="num">1.4 pts</td><td class="num">2.7 pts</td></tr>
+  </table>
+  <p class="caption">For a model that is right 75% of the time: SE = square root of p(1-p)/n. Computed by labs/_tools/slide_numbers.py.</p>
+  <div class="callout warn mt"><b>Four times the items halves the noise.</b> A 2-point lead on 100 questions is well inside it.</div>
+  <aside class="notes"><p>Think of the test as a sample from all the questions it could have asked. Another sample of the same size would give a slightly different score. The standard error is the typical size of that wobble; 1.96 of them on each side gives a 95% interval.</p><p>Miller (2024) sets out the same view for model evaluations: questions drawn from a larger population. Source: arxiv.org/abs/2411.00640.</p></aside>
+</section>
+
+<section class="slide" id="gap-interval" data-lo="LO3" data-n="17" data-session="2">
+  <div class="kicker">A gap between two models</div>
+  <h2>Report a gap with its interval, then read the interval</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Gap</b>accuracy of B minus accuracy of A</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Standard error</b>of the gap, paired when the items are shared</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Interval</b>gap ± 1.96 × SE</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Verdict</b>excludes zero, or not shown; and how small it could be</div>
+  </div>
+  <div class="callout tip mt"><b>One line:</b> "B leads A by 3 points (95% interval -0.4 to 6.4): not shown on this test."</div>
+  <aside class="notes"><p>The verdict has two parts: whether zero is inside, and the end of the interval nearest zero. An interval of 0.1 to 9 excludes zero but says the gain could be trivial.</p><p>The example line comes from the next slide's worked case.</p></aside>
+</section>
+
+<section class="slide" id="paired" data-lo="LO3" data-n="18" data-session="2">
+  <div class="kicker">Paired comparison</div>
+  <h2>When both models answer the same items, compare them item by item</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Per item: 1 if only B is right, -1 if only A is, 0 if they agree</li>
+      <li>The gap is the average; its SE is the SD of that column over the square root of n</li>
+      <li>Items both get right, or both get wrong, carry no noise about the gap</li>
+    </ul>
+    <table class="t small">
+      <tr><th>500 shared questions</th><th class="num">95% interval</th></tr>
+      <tr><td>Gap, B minus A</td><td class="num">3.0 pts</td></tr>
+      <tr><td>Paired</td><td class="num">-0.4 to 6.4</td></tr>
+      <tr><td>Unpaired</td><td class="num">-2.6 to 8.6</td></tr>
+    </table>
+  </div>
+  <p class="caption">Synthetic: A right on 350, B on 365; only B right on 45, only A on 30. Computed by labs/_tools/slide_numbers.py.</p>
+  <aside class="notes"><p>Pairing removes the shared difficulty of the items: a hard question is hard for both models. Here it narrows the interval from about plus or minus 5.6 to plus or minus 3.4 points, yet zero is still inside, and the exact test on the 75 disagreeing items gives p = 0.105.</p><p>In the lab the numbers differ, and so may the verdict.</p></aside>
+</section>
+
+<section class="slide" id="overlap-trap" data-lo="LO3" data-n="19" data-session="2">
+  <div class="kicker">A common misreading</div>
+  <h2>Two overlapping intervals do not prove "no difference"</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>The misreading</h4><p class="small mb0">Each model's accuracy has its own interval; they overlap; "so the models are the same".</p></div>
+    <div class="card c-teal"><h4>The reading</h4><p class="small mb0">Build one interval for the difference itself, paired when the items are shared. Overlap of two separate intervals is not that test.</p></div>
+  </div>
+  <div class="callout note mt"><b>Not shown is not "equal".</b> An interval from -0.4 to 6.4 points is compatible with no gap and with a 6-point gap.</div>
+  <aside class="notes"><p>Two mistakes, both common in launch notes and in reviews of them: reading overlap as equality, and reading "not significant" as "no effect". The right sentence is "the test cannot tell them apart".</p></aside>
+</section>
+
+<section class="slide" id="pairwise-votes" data-lo="LO3 LO1" data-n="20" data-session="2">
+  <div class="kicker">Leaderboards built on pairwise votes</div>
+  <h2>A rank from votes is an estimate, with its own interval</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>People compare two anonymous answers and vote; ratings come from the wins</li>
+      <li>52% of 400 votes is an interval from 47.1% to 56.9%: a tie is inside</li>
+      <li>Close ranks are often ties</li>
+      <li>Prompts are whatever voters ask: in the platform's paper, 77% of conversations were in English</li>
+    </ul>
+    <div class="card c-coral"><h4>An audit of one such leaderboard</h4><p class="small mb0">Undisclosed private testing let a few providers try many variants and publish the best, which biases their scores.</p></div>
+  </div>
+  <aside class="notes"><p>The vote interval is computed in labs/_tools/slide_numbers.py (SE of a share, 400 votes). The platform's own paper describes the pairwise method and over 240,000 votes at the time, with 77% of the conversations it describes in English; the Leaderboard Illusion paper reports selective disclosure. State the finding; do not name providers in class.</p><p>Sources: arxiv.org/abs/2403.04132; arxiv.org/abs/2504.20879.</p></aside>
+</section>
+
+<section class="slide" id="check-interval" data-lo="LO3" data-n="21" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you write in the note?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-interval-q1">
+    <p class="lead">On 200 shared questions, Model B leads Model A by 2 points. The paired 95% interval for the gap is -1.5 to 5.5 points. What goes in the Strategy Office note?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Not shown: the gap could be zero, or as large as 5.5</div>
+      <div class="opt" data-why="Reads the point estimate alone: a positive gap inside the noise is not evidence of a lead" data-k="B">Model B is better, as the measured gap is positive</div>
+      <div class="opt" data-why="Misreads the interval: going below zero means zero is plausible, not that A leads" data-k="C">Model A is better, since the interval dips below zero</div>
+      <div class="opt" data-why="Reads not shown as equal: the interval also allows a gap of more than 5 points" data-k="D">The two models are equal, since the interval holds zero</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Zero is inside the interval, so the test cannot tell the models apart, and the upper end says how large the gap might still be.</div>
+  </div>
+  <aside class="notes"><p>Answer: not shown, with the range. If the room picks "equal", go back to the overlap slide: not shown is not equal.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-2" data-auto="lab" data-lab="1.2" data-label="Lab 1.2" data-n="22" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.2 · 45 min</div><h2>Interval for a two-model accuracy gap</h2><p class="lead small">A paired 95% interval for Model Q against Model P on 400 shared questions, overall and in Arabic, with a verdict. AI-off.</p><a class="nb" href="../labs/D1_2_interval.html">D1_2_interval.html</a></div><ul class="checklist"><li>Read Vendor B's claim and the item file <span class="min">5 min</span></li><li>Compute each model's accuracy and the gap <span class="min">6 min</span></li><li>Compute the per-item differences and the paired standard error <span class="min">10 min</span></li><li>Compute the 95% interval and write the verdict <span class="min">8 min</span></li><li>Repeat on the Arabic items <span class="min">10 min</span></li><li>Compare with the unpaired interval <span class="min">6 min</span></li><li class="stretch">✱ Stretch: How many Arabic items would the test need for the Arabic interval to be as narrow as the overall one?</li></ul></div>
+  <aside class="notes"><p>AI-off. The template on the work sheet names every cell. Common slips: STDEV over the model columns instead of the difference column; dividing by n instead of its square root. At 20 minutes, everyone should have the overall interval before starting Arabic.</p><p>Reference verdicts are in labs/solutions/answer_key.md for the debrief that opens Session 3.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="23">
+  <div class="kicker">Session 3</div>
+  <h1>Same benchmark, different result</h1>
+  <ul class="bullets outcomes"><li>List every difference between two published runs of one benchmark on a comparability checklist</li><li>Rescore one run on the other run's rules, one difference at a time, and say what is left unexplained</li><li>Compute the cost per completed task of each run</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="debrief-1-2" data-lo="LO3" data-n="24" data-session="3">
+  <div class="kicker">Lab 1.2 debrief</div>
+  <h2>The overall gap is real but could be small; the Arabic gap is not shown</h2>
+  <table class="t small">
+    <tr><th>Gap, Q minus P</th><th class="num">Paired 95% interval</th></tr>
+    <tr><td>Overall, 4.0 pts (400 items)</td><td class="num">0.8 to 7.2</td></tr>
+    <tr><td>Arabic, 2.0 pts (100 items)</td><td class="num">-5.9 to 9.9</td></tr>
+    <tr><td>Overall, unpaired</td><td class="num">-1.8 to 9.8</td></tr>
+  </table>
+  <div class="callout note mt"><b>Pairing changed the verdict.</b> The unpaired interval would have called a real gap noise. "Better in Arabic too" rests on 100 items and is not shown.</div>
+  <aside class="notes"><p>From the reference run: a t interval gives 0.76 to 7.24, and the exact test on the 44 disagreeing items gives p = 0.023, so the verdicts do not hang on 1.96. Ask for one-line verdicts from two participants.</p></aside>
+</section>
+
+<section class="slide" id="same-model" data-lo="LO2" data-n="25" data-session="3">
+  <div class="kicker">Same model, different settings</div>
+  <h2>The same model can score 10 points apart under different settings</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">65%</div><div class="lbl">the developer's reported score</div></div>
+    <div class="stat center"><div class="big">55% ± 3</div><div class="lbl">16 independent runs, averaged</div></div>
+  </div>
+  <p class="caption">One model on GPQA Diamond. Epoch AI attributes the gap to "differences in evaluation settings" and notes that prompts and temperatures often go unreported. Source: Epoch AI benchmarking hub.</p>
+  <aside class="notes"><p>Nobody needs to be dishonest for this to happen: prompt, temperature, number of runs and answer extraction all move a score. Epoch runs every model under one documented setup for that reason. We do not name the model: the point is the mechanism.</p><p>Source: epoch.ai/benchmarks, "Common questions": "Why are some of your scores different from those reported elsewhere?" (a model released in October 2024: 65% claimed, 0.55 ± 0.03 over 16 runs).</p></aside>
+</section>
+
+<section class="slide" id="factors" data-lo="LO2" data-n="26" data-session="3">
+  <div class="kicker">The comparability checklist</div>
+  <h2>Before comparing two scores, check eight things</h2>
+  <table class="t small">
+    <tr><th>Factor</th><th>The question to ask</th></tr>
+    <tr><td>Who ran it</td><td>The developer, or an independent group?</td></tr>
+    <tr><td>Model build</td><td>The same release, or a preview?</td></tr>
+    <tr><td>Tasks counted</td><td>All of them, or a subset? Which denominator?</td></tr>
+    <tr><td>Attempts</td><td>One try, or the best of several?</td></tr>
+    <tr><td>Partial credit</td><td>Finished only, or a threshold on a partial score?</td></tr>
+    <tr><td>Grader</td><td>Tests, exact match, or a model-graded rubric?</td></tr>
+    <tr><td>Harness</td><td>Which tools, planner, retries, prompts?</td></tr>
+    <tr><td>Token budget</td><td>How much the agent may spend before it stops</td></tr>
+  </table>
+  <aside class="notes"><p>This is the checklist participants fill in lab 1.3. The entry's five (partial credit, attempts, harness, token budget, grader) plus three that run cards often bury: who ran it, the build and the subset.</p><p>Tokens as a unit of cost and context are taught in FND-AIC-102; here we need only that a budget caps how long an agent can try.</p></aside>
+</section>
+
+<section class="slide" id="attempts" data-lo="LO2" data-n="27" data-session="3">
+  <div class="kicker">Attempts</div>
+  <h2>The best of three tries is a different number from one try</h2>
+  <div class="bars">
+    <div class="row"><span>1 attempt</span><div class="bar c-teal" style="--w:40%"></div><span class="val">40%</span></div>
+    <div class="row"><span>best of 2</span><div class="bar c-cyan" style="--w:64%"></div><span class="val">64%</span></div>
+    <div class="row"><span>best of 3</span><div class="bar c-purple" style="--w:78.4%"></div><span class="val">78.4%</span></div>
+    <div class="row"><span>best of 5</span><div class="bar c-coral" style="--w:92.2%"></div><span class="val">92.2%</span></div>
+  </div>
+  <p class="caption">If one attempt succeeds 40% of the time and attempts are independent: 1 - 0.6 to the power k. Computed by labs/_tools/slide_numbers.py.</p>
+  <div class="callout warn mt"><b>Who picks the best attempt?</b> In use, a clerk gets one answer and has to know if it is right.</div>
+  <aside class="notes"><p>Real attempts are not independent, so the rise is usually smaller; the direction holds. Best-of-k needs something that knows which attempt was right: a test suite in the benchmark, not a clerk at Najaib.</p></aside>
+</section>
+
+<section class="slide" id="budget-grader" data-lo="LO2" data-n="28" data-session="3">
+  <div class="kicker">The bar itself</div>
+  <h2>The harness, the budget and the grader decide what "solved" means</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Harness</h4><p class="small mb0">The program around the model: its tools, planner and retries. A better harness raises the score of the same model.</p></div>
+    <div class="card c-cyan"><h4>Token budget</h4><p class="small mb0">A smaller budget stops long tasks early and fails them.</p></div>
+    <div class="card c-coral"><h4>Grader</h4><p class="small mb0">Unit tests are strict; a model-graded rubric with a threshold is often kinder, and can be wrong.</p></div>
+  </div>
+  <div class="callout note mt"><b>None of these is cheating.</b> Each is a choice that has to be on the run card before two scores are compared.</div>
+  <aside class="notes"><p>Ask: which of the three would Najaib control if it bought the agent? The harness and budget are partly the buyer's; the grader is the buyer's acceptance test.</p></aside>
+</section>
+
+<section class="slide" id="cost-per-task" data-lo="LO2" data-n="29" data-session="3">
+  <div class="kicker">Cost per completed task</div>
+  <h2>Divide the cost of a run by the tasks it completed, not by the tasks it tried</h2>
+  <table class="t small">
+    <tr><th>Run</th><th class="num">Cost</th><th class="num">Per completed task</th></tr>
+    <tr><td>X: 3 attempts, 2.4M tokens, 48 done</td><td class="num">SAR 28.80</td><td class="num">SAR 0.60</td></tr>
+    <tr class="hl"><td>Y: 1 attempt, 0.9M tokens, 36 done</td><td class="num">SAR 10.80</td><td class="num">SAR 0.30</td></tr>
+  </table>
+  <p class="caption">Synthetic, at SAR 12 per million tokens. Computed by labs/_tools/slide_numbers.py.</p>
+  <div class="callout tip mt"><b>The higher score can cost twice as much per finished task.</b> Put both on the same line of the note.</div>
+  <aside class="notes"><p>Cost per completed task joins two numbers a launch note usually keeps apart. Prices change: say which price and date you used.</p></aside>
+</section>
+
+<section class="slide" id="one-rule" data-lo="LO2" data-n="30" data-session="3">
+  <div class="kicker">Method</div>
+  <h2>Rescore one run on the other's rules, one rule at a time</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>0 · Reproduce</b>the published number from the log</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>1 · Attempts</b>keep the first try only</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>2 · Credit</b>count finished only</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Denominator</b>all tasks, with the excluded ones bounded</div>
+  </div>
+  <div class="callout note mt"><b>What is left</b> after the last step is what the logs cannot explain: harness, budget, grader, build. Say so.</div>
+  <aside class="notes"><p>If step 0 fails, stop: the log does not match the claim, and that is the finding. Changing one rule at a time shows how much each rule is worth.</p></aside>
+</section>
+
+<section class="slide" id="check-comparability" data-lo="LO2" data-n="31" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you do first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-comparability-q1">
+    <p class="lead">Run 1 reports 70% with the best of five attempts. Run 2 reports 48% with one attempt. Same model, same tasks, same grader. What do you do before comparing them?</p>
+    <div class="opts">
+      <div class="opt" data-why="Averages two different measures: 59% belongs to no rule anyone ran" data-k="A">Average the two and report 59%</div>
+      <div class="opt" data-why="Assumes a motive: both can be honest, because the rules differ" data-k="B">Trust run 2, since vendors inflate scores</div>
+      <div class="opt" data-why="Changes a factor that is not the stated difference, and leaves attempts unequal" data-k="C">Rerun both with a larger token budget</div>
+      <div class="opt" data-ok data-k="D">Rescore run 1 on its first attempt only</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The stated difference is the number of attempts; scoring run 1 on its first attempt puts both runs on one rule.</div>
+  </div>
+  <aside class="notes"><p>Answer: rescore on the first attempt. If anyone says "trust the independent run", ask what the independent run would score with five attempts.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-3" data-auto="lab" data-lab="1.3" data-label="Lab 1.3" data-n="32" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.3 · 45 min</div><h2>Comparability checklist for a harness change</h2><p class="lead small">Two published results for one model on one agent benchmark: a checklist of what changed, a rescoring and the cost per completed task. AI as a tutor.</p><a class="nb" href="../labs/D1_3_comparability.html">D1_3_comparability.html</a></div><ul class="checklist"><li>Read the two run cards side by side <span class="min">7 min</span></li><li>Fill the checklist: what differs in each factor <span class="min">10 min</span></li><li>Rescore the vendor's log on the tracker's rules, one factor at a time <span class="min">12 min</span></li><li>Compute the cost per completed task of each run <span class="min">8 min</span></li><li>Write what the two results can and cannot say together <span class="min">8 min</span></li><li class="stretch">✱ Stretch: Which differences cannot be checked from the logs? Write the three questions to send Vendor A.</li></ul></div>
+  <aside class="notes"><p>AI as a tutor: participants may ask an assistant to explain a term; the checklist is theirs. The files are synthetic and public. Walk the room at step 3: anyone who cannot reproduce 62% has the threshold or the attempts wrong.</p><p>Reference rescoring in labs/solutions/answer_key.md, for the debrief that opens Session 4.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="33">
+  <div class="kicker">Session 4</div>
+  <h1>Claims about use and value</h1>
+  <ul class="bullets outcomes"><li>State for any adoption figure its unit, denominator, time window and whether it was reported or measured</li><li>Read a randomised pilot's effect with its interval next to what participants reported</li><li>List what a model or system card leaves out before quoting it in a brief</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="debrief-1-3" data-lo="LO2" data-n="34" data-session="4">
+  <div class="kicker">Lab 1.3 debrief</div>
+  <h2>Retries and the threshold explain most of the 24 points</h2>
+  <table class="t small">
+    <tr><th>Vendor log, rescored</th><th class="num">Rate</th></tr>
+    <tr><td>Vendor's rules (best of 3, score of 0.8 or more)</td><td class="num">61.7%</td></tr>
+    <tr><td>First attempt only</td><td class="num">51.7%</td></tr>
+    <tr><td>And finished only</td><td class="num">45.0%</td></tr>
+    <tr><td>Tracker, on the same 120 tasks</td><td class="num">41.7%</td></tr>
+    <tr><td>Tracker, on the 30 excluded tasks</td><td class="num">23.3%</td></tr>
+  </table>
+  <div class="callout note mt"><b>Cost per completed task:</b> SAR 1.77 on the vendor's run, SAR 0.86 on the tracker's.</div>
+  <aside class="notes"><p>The excluded tasks were harder. The 3.3 points left on the same tasks mix harness, budget, grader and build: the logs cannot split them. Neither number is "the truth"; the tracker's rules are closer to Najaib's use.</p></aside>
+</section>
+
+<section class="slide" id="denominators" data-lo="LO4" data-n="35" data-session="4">
+  <div class="kicker">Adoption figures</div>
+  <h2>Every adoption figure is a fraction: read the bottom first</h2>
+  <div class="bars">
+    <div class="row"><span>Organisational adoption</span><div class="bar c-teal" style="--w:88%"></div><span class="val">88%</span></div>
+    <div class="row"><span>US workers using generative AI for work</span><div class="bar c-cyan" style="--w:41%"></div><span class="val">41%</span></div>
+    <div class="row"><span>US firms using AI in any business function</span><div class="bar c-coral" style="--w:18%"></div><span class="val">18%</span></div>
+  </div>
+  <p class="caption">Sources: AI Index 2026 (organisational adoption); Federal Reserve FEDS Note, 3 April 2026 (worker survey to November 2025; Census business survey, year-end 2025).</p>
+  <aside class="notes"><p>Three true figures from 2025 and 2026 sources, from about 18% to 88%. They count different units (organisations that answered a survey, workers, all firms) over different windows. Nobody is wrong; the sentences that quote them often are.</p><p>Sources: hai.stanford.edu/ai-index/2026-ai-index-report; federalreserve.gov FEDS Note "Monitoring AI Adoption in the U.S. Economy".</p></aside>
+</section>
+
+<section class="slide" id="wording-window" data-lo="LO4" data-n="36" data-session="4">
+  <div class="kicker">Wording and windows</div>
+  <h2>When a survey changes its question, the figure changes with it</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">about 10%</div><div class="lbl">used AI in "producing goods or services" (old wording)</div></div>
+    <div class="stat center"><div class="big">about 18%</div><div class="lbl">used AI in "any of its business functions" (from November 2025)</div></div>
+  </div>
+  <p class="caption">US Census Bureau business survey, as reported by the Federal Reserve FEDS Note of 3 April 2026.</p>
+  <div class="callout tip mt"><b>Four things to state:</b> the unit, the denominator, the time window, and whether it was reported or measured.</div>
+  <aside class="notes"><p>The two figures answer different questions, so the step between them cannot be read as growth in use. "Ever tried", "in the last month" and "every week" are three windows that give three different numbers for the same people.</p><p>Source: federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-accessible-20260403.htm.</p></aside>
+</section>
+
+<section class="slide" id="self-report" data-lo="LO4" data-n="37" data-session="4">
+  <div class="kicker">Self-report against measurement</div>
+  <h2>People can feel faster while a trial measures them slower</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">-24%</div><div class="lbl">time developers forecast before</div></div>
+    <div class="stat center"><div class="big">-20%</div><div class="lbl">time they believed after</div></div>
+    <div class="stat center"><div class="big">+19%</div><div class="lbl">time measured with AI allowed</div></div>
+  </div>
+  <p class="caption">A randomised trial of 16 experienced open-source developers on 246 tasks, early 2025. Source: Becker et al. 2025.</p>
+  <aside class="notes"><p>One trial, one kind of work, one period: it does not show that AI slows everyone down. It shows that self-reports and measurements can point in opposite directions, so a survey of perceived savings is not an effect size.</p><p>Source: arxiv.org/abs/2507.09089.</p></aside>
+</section>
+
+<section class="slide" id="why-randomise" data-lo="LO4" data-n="38" data-session="4">
+  <div class="kicker">Controlled studies</div>
+  <h2>Without a control group, everything that changed is credited to the tool</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Assign at random</b>half get the tool, half do not</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Measure both</b>the same outcome, from the same system</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Compare</b>the difference between groups, with its interval</div>
+  </div>
+  <div class="callout warn mt"><b>Both groups usually improve.</b> A quieter month, practice, attention: the control group absorbs it, so the difference is what the tool added.</div>
+  <aside class="notes"><p>The interval for a difference of two group means works like the one in Session 2, without pairing: add s squared over n for each group, then take the square root of the sum. Lab 1.4 asks for it on Najaib's pilot.</p></aside>
+</section>
+
+<section class="slide" id="cards-omit" data-lo="LO5" data-n="39" data-session="4">
+  <div class="kicker">Model and system cards</div>
+  <h2>Read a card for what it leaves out as much as for what it says</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Model cards were proposed to report intended use and evaluation across conditions and groups</li>
+      <li>Check the card for: run settings, attempts, subsets, the grader, who ran the evaluation</li>
+      <li>Check languages: is Arabic tested, or only mentioned?</li>
+      <li>Check the date: which build was evaluated?</li>
+    </ul>
+    <div class="card c-coral"><h4>Silence is information</h4><p class="small mb0">A card that gives a score without its settings has told you the claim cannot yet be compared.</p></div>
+  </div>
+  <aside class="notes"><p>Mitchell et al. (2019) proposed model cards with intended use, evaluation procedures and results across groups. System cards for agents add tools and safeguards. Drafting a model card is taught in FND-AIC-101; here we only read them.</p><p>Source: arxiv.org/abs/1810.03993.</p></aside>
+</section>
+
+<section class="slide" id="shows-asserts" data-lo="LO5" data-n="40" data-session="4">
+  <div class="kicker">The evidence brief</div>
+  <h2>Separate what the evidence shows from what the claim asserts</h2>
+  <table class="t small">
+    <tr><th>Part of the brief</th><th>What goes in it</th></tr>
+    <tr><td>The claim</td><td>Quoted exactly, with who made it and where</td></tr>
+    <tr><td>What it shows</td><td>The result, on which tasks, under which rules</td></tr>
+    <tr><td>What it asserts beyond that</td><td>The jump from the result to the headline</td></tr>
+    <tr><td>Uncertainty and coverage</td><td>Interval or sample size; tasks and languages left out</td></tr>
+    <tr><td>The settling test</td><td>The one test that would confirm or refute it</td></tr>
+  </table>
+  <aside class="notes"><p>This is the structure of the capstone brief (labs/files/capstone/brief_template.md). Vendor statements and independent evidence are labelled separately, every number is traced to its original, and any AI assistance is disclosed.</p></aside>
+</section>
+
+<section class="slide" id="settling-test" data-lo="LO5" data-n="41" data-session="4">
+  <div class="kicker">The settling test</div>
+  <h2>Name a test specific enough that someone could run it next week</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Too vague</h4><p class="small mb0">"More evaluation is needed." "Test it on real data."</p></div>
+    <div class="card c-teal"><h4>Specific</h4><p class="small mb0">"One attempt per task on 200 of our Arabic and English documents, every check passed, against the current process, with the interval reported."</p></div>
+  </div>
+  <div class="callout tip mt"><b>A good test names</b> the items, the rule for success, the comparison and the number of items it needs.</div>
+  <aside class="notes"><p>Ask the room to improve one vague test from their own work. The settling test is a fifth of the brief's marks.</p></aside>
+</section>
+
+<section class="slide" id="check-self-report" data-lo="LO4" data-n="42" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which statement does the evidence support?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-self-report-q1">
+    <p class="lead">Staff at a firm say an assistant saves them 30% of their time. A randomised trial at the same firm measured a 3-point saving, with a 95% interval of -4 to 10 points. Which statement is supported?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes perception as measurement: people misjudge their own speed, sometimes in the wrong direction" data-k="A">Staff save about 30%, since they know their own work</div>
+      <div class="opt" data-ok data-k="B">The measured saving is small and may be zero; staff perceive more</div>
+      <div class="opt" data-why="Treats the disagreement as a failure: the trial is the stronger design, and the gap is the finding" data-k="C">The trial failed, because its result disagrees with the staff survey</div>
+      <div class="opt" data-why="Averages a perception and a measurement as if they measured the same thing" data-k="D">The true saving lies between the two, at about 16%</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The randomised trial measures the effect against a control group, and its interval includes zero; the survey measures what staff believe.</div>
+  </div>
+  <aside class="notes"><p>Answer: small and may be zero; perceived more. If the room picks "between the two", ask what unit 16% would be a percentage of.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-4" data-auto="lab" data-lab="1.4" data-label="Lab 1.4" data-n="43" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.4 · 45 min</div><h2>Reconciling three adoption figures</h2><p class="lead small">Recompute 91%, 54% and 19% from their sources, say what each counts, and set a randomised pilot against self-reports. AI as a tutor.</p><a class="nb" href="../labs/D1_4_adoption.html">D1_4_adoption.html</a></div><ul class="checklist"><li>Read the three figures and their sources in the board paper <span class="min">5 min</span></li><li>Recompute each figure from its source <span class="min">12 min</span></li><li>Fill the reconciliation: unit, denominator, window, reported or measured <span class="min">10 min</span></li><li>Compute the pilot's effect with its interval and set it beside the self-reported saving <span class="min">12 min</span></li><li>Rewrite the board paper's sentence <span class="min">6 min</span></li><li class="stretch">✱ Stretch: Propose the one adoption figure the board should track each quarter, with its denominator and window.</li></ul></div>
+  <aside class="notes"><p>AI as a tutor. The commonest slip is quoting the respondents' share as the company's share; the second is reporting the assistant arm's change without the control. At 25 minutes, everyone should have the reconciliation table before the pilot.</p><p>Reference figures in labs/solutions/answer_key.md; the debrief follows the lab.</p></aside>
+</section>
+
+<section class="slide" id="debrief-1-4" data-lo="LO4" data-n="44" data-session="4">
+  <div class="kicker">Lab 1.4 debrief</div>
+  <h2>91%, 54% and 19% count different things, and the pilot did not show a saving</h2>
+  <table class="t small">
+    <tr><th>Figure</th><th>What it counts</th></tr>
+    <tr><td>91%</td><td>firms that answered a tool vendor's survey and ever tried AI</td></tr>
+    <tr><td>54%</td><td>staff who answered the pulse and said yes; 28% of all staff</td></tr>
+    <tr><td>19%</td><td>all staff, approved assistant, a session in each of four weeks</td></tr>
+    <tr><td>Pilot</td><td>-5.0 points (95% interval -12.4 to 2.5); self-reported 27%</td></tr>
+  </table>
+  <aside class="notes"><p>From the reference run. Respondents were more active in the logs (60%) than the rest (27%): the pulse figure is not the company's figure even before the window. Ask for one rewritten board sentence; the reference sentence is in the answer key.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="45" data-session="4">
+  <div class="kicker">Day 1 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Ask what is counted</h4><p class="small mb0">Partial credit or finished tasks; which items, attempts, grader and denominator.</p></div>
+    <div class="card c-coral"><h4>Ask how sure</h4><p class="small mb0">A gap comes with its interval; a rank with its ties; "not shown" is not "equal".</p></div>
+    <div class="card c-purple"><h4>Ask what would settle it</h4><p class="small mb0">Name the test, its items and its rule, and the languages it must cover.</p></div>
+  </div>
+  <aside class="notes"><p>Go back to the two AI numbers the room gave at the start. Ask which of the three questions each one fails.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="46" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>The scenario check, then your evidence brief</h2>
+  <ul class="bullets">
+    <li>30 minutes, without AI: eight short claims, one question each</li>
+    <li>Then an hour for the brief, on a claim assigned to you in the room</li>
+    <li>For the brief, not the check, you may reuse your four lab workbooks</li>
+  </ul>
+  <aside class="notes"><p>Switch to the capstone deck. Collect phones and close AI tools for the scenario check.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T12:03:34Z","version":"2027.1.0","commit":"6a1e9cf"},"course":{"id":"fnd-aic-103","code":"FND-AIC-103","title":"Reading AI Evidence: Benchmarks, Claims and Statistics","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fnd-aic-103/","repo":"SDAIAAcademy/fnd-aic-103","home":"../index.html"},"deck":{"id":"day1","kind":"day","day":1,"label":"Day 1","title":"Reading AI evidence","prev":null,"next":"capstone.html","md":"day1.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"What a benchmark score counts","slide":"s1","outcomes":["Name what a benchmark claims to measure and two threats to that claim, with the audit evidence for each","Rescore an agent run as finished tasks as well as partial credit, and say which one a buyer needs","Read a 50% and an 80% time horizon from task results grouped by human task length"],"minutes":85,"lab":{"id":"1.1","title":"Partial credit against completed tasks","minutes":45,"href":"../labs/D1_1_partial_credit.html"}},{"n":2,"label":"Session 2","title":"A gain or sampling noise","slide":"s2","outcomes":["Compute the standard error and a 95% interval for an accuracy difference between two models","Use the paired difference when both models answered the same items, and say why it is narrower","Decide in one line whether a reported gain or a leaderboard rank exceeds its noise"],"minutes":80,"lab":{"id":"1.2","title":"Interval for a two-model accuracy gap","minutes":45,"href":"../labs/D1_2_interval.html"}},{"n":3,"label":"Session 3","title":"Same benchmark, different result","slide":"s3","outcomes":["List every difference between two published runs of one benchmark on a comparability checklist","Rescore one run on the other run's rules, one difference at a time, and say what is left unexplained","Compute the cost per completed task of each run"],"minutes":80,"lab":{"id":"1.3","title":"Comparability checklist for a harness change","minutes":45,"href":"../labs/D1_3_comparability.html"}},{"n":4,"label":"Session 4","title":"Claims about use and value","slide":"s4","outcomes":["State for any adoption figure its unit, denominator, time window and whether it was reported or measured","Read a randomised pilot's effect with its interval next to what participants reported","List what a model or system card leaves out before quoting it in a brief"],"minutes":85,"lab":{"id":"1.4","title":"Reconciling three adoption figures","minutes":45,"href":"../labs/D1_4_adoption.html"}}],"slides":[{"id":"title","n":1,"title":"Reading AI evidence","kind":"title","session":0,"hash":"7adabfa6","md":"#### [day1#title] Reading AI evidence\n\n*SDAIA Academy · Reading AI Evidence: Benchmarks, Claims and Statistics*\n\nDay 1: Four sessions with a 45-minute lab each, after 60 minutes of guided pre-reading\n\nData & AI Foundations Track · 1 teaching day + capstone day · 4 sessions · 4 labs · FND-AIC-103","notes":"Welcome the room and introduce yourself. Ask: \"Who has had to decide something at work because of an AI number: a score, a ranking, a survey?\" Collect two examples on the board; you will come back to them at the end.\n\nThe rhythm: four sessions of concepts and a 45-minute lab each, then a 30-minute scenario check without AI, then an hour for the evidence brief. Breaks are yours to call (press B).","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Reading AI evidence","kind":"content","session":0,"hash":"34c78ec4","md":"#### [day1#agenda] Reading AI evidence\n\n*Today*\n\n- **Session 1 · What a benchmark score counts**: Construct, items and scoring; contamination, saturation and audits; partial credit against finished tasks; 50% and 80% time horizons\n- **Session 2 · A gain or sampling noise**: Sampling noise in an accuracy; the standard error; an interval for a difference; paired comparisons on shared items; ranks from pairwise votes\n- **Session 3 · Same benchmark, different result**: Attempts, harness, token budget, grader, task subset and model build; the same model under a different harness; cost per completed task\n- **Session 4 · Claims about use and value**: Denominators, units, question wording and time windows; self-report against randomised trials; what model and system cards leave out; the evidence brief","notes":"Point out that the sessions follow the evidence a decision meets: what a score counts, whether a gain is noise, whether two scores can be compared, and what use and value figures count.","minutes":null,"lo":[]},{"id":"setup","n":3,"title":"A spreadsheet, the course files and your three validity notes","kind":"content","session":0,"hash":"d0a649c2","md":"#### [day1#setup] A spreadsheet, the course files and your three validity notes\n\n*Before we start*\n\n- **A spreadsheet.** Any spreadsheet that opens .xlsx and has COUNTIFS and STDEV. Open `labs/files/D1_1_workbook.xlsx` to prove it.\n- **The case.** Najaib Freight Company's Strategy Office, in `labs/files/case_brief.md`. Synthetic: roles, not people; labels, not products.\n- **The pre-reading.** Your validity notes on three public benchmarks. Session 1 starts from them.\n\n> **AI levels today.** Labs 1.1 and 1.2 and the scenario check without AI. Labs 1.3 and 1.4 with AI as a tutor. The brief may use AI to find sources, with every number traced.","notes":"Check one thing per person: the workbook opens and the `work` sheet is visible. If a laptop has no spreadsheet, install a free spreadsheet application such as LibreOffice Calc before the day, or pair the person with a neighbour; nothing in the labs needs an account.\n\nAnyone without the pre-reading: give them the 12-minute version during the first lab's opening minutes (the MMLU note only) and pair them with someone who did it.","minutes":null,"lo":[]},{"id":"s1","n":4,"title":"What a benchmark score counts","kind":"section","session":1,"hash":"08e6b40d","md":"#### [day1#s1] What a benchmark score counts\n\n*Session 1*\n\n- Name what a benchmark claims to measure and two threats to that claim, with the audit evidence for each\n- Rescore an agent run as finished tasks as well as partial credit, and say which one a buyer needs\n- Read a 50% and an 80% time horizon from task results grouped by human task length","notes":"","minutes":null,"lo":["LO1","LO2"]},{"id":"score-is-a-claim","n":5,"title":"A benchmark score is a claim about a skill nobody can see directly","kind":"content","session":1,"hash":"d13d4368","md":"#### [day1#score-is-a-claim] A benchmark score is a claim about a skill nobody can see directly\n\n*What a benchmark is*\n\n1. **Construct** the skill it is meant to measure: \"knowledge across subjects\", \"fixing real code\"\n2. **Items** the questions or tasks that stand in for it\n3. **Scoring** what counts as right: an exact answer, passing tests, a grader's rubric\n\n> **Validity** asks whether a high score really means more of the construct. Each arrow is a place where it can break.","notes":"Say it plainly: nobody measures \"reasoning\". We measure answers to particular items under particular rules, and then claim something about reasoning. The rest of the session is about where that claim breaks.\n\nAsk the room for the construct, items and scoring of one benchmark from their notes.","minutes":null,"lo":["LO1"]},{"id":"audits","n":6,"title":"Each audit found a different crack in the claim","kind":"content","session":1,"hash":"e9a0f48d","md":"#### [day1#audits] Each audit found a different crack in the claim\n\n*Your pre-reading*\n\n| Benchmark | What the audit found |\n| --- | --- |\n| MMLU | An estimated 6.49% of questions contain errors; 57% of the analysed Virology questions |\n| GSM8K | On a fresh look-alike set, accuracy drops of up to 8%, with several model families overfitting |\n| SWE-bench | Of 1,699 tasks reviewed, 68.3% filtered as underspecified, unfairly tested or otherwise unusable |\n\nSources: Gema et al. 2024; Zhang et al. 2024; the SWE-bench Verified audit, 2024.","notes":"Ask three people to read one validity note each. Name the threat each audit shows: invalid items (MMLU), contamination (GSM8K), invalid items and unfair scoring (SWE-bench). Collect one more threat per benchmark from the room.\n\nThe GSM1k authors also report that many frontier models showed minimal signs of overfitting: keep the finding honest.\n\nSources: arxiv.org/abs/2406.04127, arxiv.org/abs/2405.00332, and the SWE-bench Verified audit page listed in the course sources.","minutes":null,"lo":["LO1"]},{"id":"contamination","n":7,"title":"A test that leaked into the training data measures memory","kind":"content","session":1,"hash":"ca91100e","md":"#### [day1#contamination] A test that leaked into the training data measures memory\n\n*Contamination*\n\n- Public benchmarks sit on the open web, with their answers\n- A model trained on that text can recall items, not solve them\n- **The test:** write fresh items in the same style and difficulty, and compare\n- A drop on the fresh set is the size of the problem\n\n- **What to ask a vendor.** Was the benchmark's text in the training data? Was the model also scored on items written after its training cut-off, or held privately?","notes":"GSM1k is the worked case from the pre-reading: same style, new items, drops of up to 8% for some families. A private or fresh test set is the remedy; Najaib's own task suite is one, if nobody publishes it.\n\nSources: arxiv.org/abs/2405.00332.","minutes":null,"lo":["LO1"]},{"id":"saturation","n":8,"title":"When every model scores near the top, the benchmark stops separating them","kind":"content","session":1,"hash":"5e3d9037","md":"#### [day1#saturation] When every model scores near the top, the benchmark stops separating them\n\n*Saturation*\n\n| Item | Value |\n| --- | --- |\n| MMMU | +18.8 |\n| GPQA | +48.9 |\n| SWE-bench | +67.3 |\n\nPercentage points gained in the year after each benchmark was introduced in 2023. Source: AI Index 2025.\n\n> **A year later:** the 2026 AI Index reports SWE-bench Verified \"rose from 60% to near 100% in a single year\". Near the ceiling, a gap of a point or two is mostly noise and invalid items.","notes":"Two consequences: a saturated benchmark cannot rank the leaders, and the remaining errors are often the benchmark's own invalid items. That is why audits matter more as scores rise.\n\nSources: hai.stanford.edu/ai-index/2025-ai-index-report and hai.stanford.edu/ai-index/2026-ai-index-report (top takeaways).","minutes":null,"lo":["LO1"]},{"id":"left-out","n":9,"title":"What a benchmark leaves out is part of its validity","kind":"content","session":1,"hash":"a38fa889","md":"#### [day1#left-out] What a benchmark leaves out is part of its validity\n\n*Coverage*\n\n- A benchmark covers only the language its items are written in\n- ArabicMMLU has 14,575 questions in Modern Standard Arabic over 40 tasks, from school exams\n- Its authors report that the top Arabic-centric model scored 62.3%\n- A score in one language is not evidence for another\n\n- **At Najaib.** Shipment documents arrive in Arabic and English. A note that quotes an English-only score says so in one line.","notes":"This is the responsible-use point of the day: honest reporting names the tasks and languages a benchmark does not cover. Dialects and mixed Arabic and English documents are a further gap.\n\nSources: arxiv.org/abs/2402.12840.","minutes":null,"lo":["LO1"]},{"id":"partial-vs-finished","n":10,"title":"Partial credit and finished tasks answer different questions","kind":"content","session":1,"hash":"5a743511","md":"#### [day1#partial-vs-finished] Partial credit and finished tasks answer different questions\n\n*Partial credit*\n\n- **77.5%** average share of checks passed\n- **35%** tasks with every check passed\n\nOne agent, one log: Najaib's sales desk tried a quoting agent on 20 rate quotes of four checks each (synthetic; computed by labs/_tools/slide_numbers.py).\n\n> **Ask which one the decision needs.** A quote with one wrong check still goes back to a person.","notes":"Both numbers are true. The first describes how close the agent gets; the second, how often a person can stop. Vendors quote the first because it is larger and moves more smoothly.\n\nThis is a parallel example; the lab uses the documentation team's 40 tasks and its own numbers.","minutes":null,"lo":["LO2"]},{"id":"time-horizon","n":11,"title":"A time horizon reads success against how long the task takes a person","kind":"content","session":1,"hash":"ba2ac82a","md":"#### [day1#time-horizon] A time horizon reads success against how long the task takes a person\n\n*Time horizons*\n\n- **50% horizon:** the task length, in human time, at which an agent succeeds half the time\n- METR reported in 2025 that it had doubled about every seven months since 2019\n- **80% horizon:** the same at four in five; METR finds it about five times shorter\n- Same model, two horizons: which one fits the job?\n\n| Quote length | Finished |\n| --- | --- |\n| under 10 min | 5 of 6 |\n| 10 to 29 min | 2 of 6 |\n| 30 to 60 min | 0 of 5 |\n| over 60 min | 0 of 3 |","notes":"The sales-desk example again, grouped by how long a person takes. Its 50% and 80% horizons both sit in the shortest band. In the lab, participants group 40 tasks into five bands and read both horizons themselves.\n\nMETR's measurements are on software tasks: say so before anyone transfers the doubling time to freight documents.\n\nSources: arxiv.org/abs/2503.14499 (abstract and section on the 80% horizon); metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks.","minutes":null,"lo":["LO2"]},{"id":"check-partial","n":12,"title":"Which figure should the buyer ask for?","kind":"quiz","session":1,"hash":"ffb9829c","md":"#### [day1#check-partial] Which figure should the buyer ask for?\n\n*Checkpoint*\n\n**Question:** A vendor reports \"an average score of 0.9 on 50 tasks, each graded by 10 checks\". The buyer can only use documents that pass every check. Which figure should the buyer ask for?\n\n- A. The same average score, measured on 200 tasks\n- B. The average score weighted by task length\n- C. The share of tasks passing all 10 checks\n- D. The median score across the 50 tasks","notes":"Answer: the share of tasks that passed all checks. If many choose the larger sample, ask: would 200 tasks at 0.9 tell you how many documents need no correction?","minutes":null,"lo":["LO2"]},{"id":"lab-1-1","n":13,"title":"Partial credit against completed tasks","kind":"lab","session":1,"hash":"fcb1b335","md":"#### [day1#lab-1-1] Partial credit against completed tasks\n\nLab 1.1 · 45 min\n\nRescore Vendor A's 40-task agent log as finished tasks and by task length. AI-off.\n\n[D1_1_partial_credit.html](https://sdaiaacademy.github.io/fnd-aic-103/labs/D1_1_partial_credit.html)\n\n- [ ] Read the vendor's claim and the columns of the log (5 min)\n- [ ] Compute the share of checks passed per task and its average (8 min)\n- [ ] Mark the finished tasks and compute the finished rate (8 min)\n- [ ] Compute the finished rate in each band of clerk minutes (10 min)\n- [ ] Read off the bands that hold the 50% and the 80% horizon (6 min)\n- [ ] Write the rescored claim in two sentences (8 min)\n- [ ] ✱ Stretch: Weight each task by its clerk minutes: what share of the clerks' working time did the agent deliver finished?","notes":"AI-off: spreadsheet only. Walk the room after 10 minutes: the most common slip is averaging checks_passed without dividing by five. At 25 minutes, check that everyone has a finished column before the bands.\n\nNobody depends on an earlier lab: the workbook has the log. Reference numbers are in labs/solutions/answer_key.md; keep them for the debrief that opens Session 2.","minutes":null,"lo":[]},{"id":"s2","n":14,"title":"A gain or sampling noise","kind":"section","session":2,"hash":"e3cc66cf","md":"#### [day1#s2] A gain or sampling noise\n\n*Session 2*\n\n- Compute the standard error and a 95% interval for an accuracy difference between two models\n- Use the paired difference when both models answered the same items, and say why it is narrower\n- Decide in one line whether a reported gain or a leaderboard rank exceeds its noise","notes":"","minutes":null,"lo":["LO3"]},{"id":"debrief-1-1","n":15,"title":"The agent averages 81% of checks and finishes 45% of tasks","kind":"content","session":2,"hash":"1883ea5d","md":"#### [day1#debrief-1-1] The agent averages 81% of checks and finishes 45% of tasks\n\n*Lab 1.1 debrief*\n\n| Clerk minutes | Finished |\n| --- | --- |\n| 2 to 5 | 100% |\n| 6 to 15 | 75% |\n| 16 to 30 | 37.5% |\n| 31 to 60 | 12.5% |\n| 61 to 120 | 0% |\n\n> **Horizons:** 50% in the 6 to 15 minute band, 80% in the 2 to 5 minute band. Weighted by clerk time, 11.3% of the work was delivered finished.","notes":"From the lab's reference run (labs/solutions/check_all.py). Ask two participants to read their rescored sentence. Good ones keep the vendor's 81% and label it, then give 45% and the length limit.","minutes":null,"lo":["LO2"]},{"id":"sampling-noise","n":16,"title":"Every accuracy carries noise from which items happened to be asked","kind":"content","session":2,"hash":"737335c0","md":"#### [day1#sampling-noise] Every accuracy carries noise from which items happened to be asked\n\n*Sampling noise*\n\n| Items in the test | Standard error | 95% margin |\n| --- | --- | --- |\n| 100 | 4.3 pts | 8.5 pts |\n| 400 | 2.2 pts | 4.2 pts |\n| 1,000 | 1.4 pts | 2.7 pts |\n\nFor a model that is right 75% of the time: SE = square root of p(1-p)/n. Computed by labs/_tools/slide_numbers.py.\n\n> **Four times the items halves the noise.** A 2-point lead on 100 questions is well inside it.","notes":"Think of the test as a sample from all the questions it could have asked. Another sample of the same size would give a slightly different score. The standard error is the typical size of that wobble; 1.96 of them on each side gives a 95% interval.\n\nMiller (2024) sets out the same view for model evaluations: questions drawn from a larger population. Source: arxiv.org/abs/2411.00640.","minutes":null,"lo":["LO3"]},{"id":"gap-interval","n":17,"title":"Report a gap with its interval, then read the interval","kind":"content","session":2,"hash":"b1c93325","md":"#### [day1#gap-interval] Report a gap with its interval, then read the interval\n\n*A gap between two models*\n\n1. **1 · Gap** accuracy of B minus accuracy of A\n2. **2 · Standard error** of the gap, paired when the items are shared\n3. **3 · Interval** gap ± 1.96 × SE\n4. **4 · Verdict** excludes zero, or not shown; and how small it could be\n\n> **One line:** \"B leads A by 3 points (95% interval -0.4 to 6.4): not shown on this test.\"","notes":"The verdict has two parts: whether zero is inside, and the end of the interval nearest zero. An interval of 0.1 to 9 excludes zero but says the gain could be trivial.\n\nThe example line comes from the next slide's worked case.","minutes":null,"lo":["LO3"]},{"id":"paired","n":18,"title":"When both models answer the same items, compare them item by item","kind":"content","session":2,"hash":"3b777d2d","md":"#### [day1#paired] When both models answer the same items, compare them item by item\n\n*Paired comparison*\n\n- Per item: 1 if only B is right, -1 if only A is, 0 if they agree\n- The gap is the average; its SE is the SD of that column over the square root of n\n- Items both get right, or both get wrong, carry no noise about the gap\n\n| 500 shared questions | 95% interval |\n| --- | --- |\n| Gap, B minus A | 3.0 pts |\n| Paired | -0.4 to 6.4 |\n| Unpaired | -2.6 to 8.6 |\n\nSynthetic: A right on 350, B on 365; only B right on 45, only A on 30. Computed by labs/_tools/slide_numbers.py.","notes":"Pairing removes the shared difficulty of the items: a hard question is hard for both models. Here it narrows the interval from about plus or minus 5.6 to plus or minus 3.4 points, yet zero is still inside, and the exact test on the 75 disagreeing items gives p = 0.105.\n\nIn the lab the numbers differ, and so may the verdict.","minutes":null,"lo":["LO3"]},{"id":"overlap-trap","n":19,"title":"Two overlapping intervals do not prove \"no difference\"","kind":"content","session":2,"hash":"3a19c042","md":"#### [day1#overlap-trap] Two overlapping intervals do not prove \"no difference\"\n\n*A common misreading*\n\n- **The misreading.** Each model's accuracy has its own interval; they overlap; \"so the models are the same\".\n- **The reading.** Build one interval for the difference itself, paired when the items are shared. Overlap of two separate intervals is not that test.\n\n> **Not shown is not \"equal\".** An interval from -0.4 to 6.4 points is compatible with no gap and with a 6-point gap.","notes":"Two mistakes, both common in launch notes and in reviews of them: reading overlap as equality, and reading \"not significant\" as \"no effect\". The right sentence is \"the test cannot tell them apart\".","minutes":null,"lo":["LO3"]},{"id":"pairwise-votes","n":20,"title":"A rank from votes is an estimate, with its own interval","kind":"content","session":2,"hash":"a367221e","md":"#### [day1#pairwise-votes] A rank from votes is an estimate, with its own interval\n\n*Leaderboards built on pairwise votes*\n\n- People compare two anonymous answers and vote; ratings come from the wins\n- 52% of 400 votes is an interval from 47.1% to 56.9%: a tie is inside\n- Close ranks are often ties\n- Prompts are whatever voters ask: in the platform's paper, 77% of conversations were in English\n\n- **An audit of one such leaderboard.** Undisclosed private testing let a few providers try many variants and publish the best, which biases their scores.","notes":"The vote interval is computed in labs/_tools/slide_numbers.py (SE of a share, 400 votes). The platform's own paper describes the pairwise method and over 240,000 votes at the time, with 77% of the conversations it describes in English; the Leaderboard Illusion paper reports selective disclosure. State the finding; do not name providers in class.\n\nSources: arxiv.org/abs/2403.04132; arxiv.org/abs/2504.20879.","minutes":null,"lo":["LO3","LO1"]},{"id":"check-interval","n":21,"title":"What do you write in the note?","kind":"quiz","session":2,"hash":"6943f566","md":"#### [day1#check-interval] What do you write in the note?\n\n*Checkpoint*\n\n**Question:** On 200 shared questions, Model B leads Model A by 2 points. The paired 95% interval for the gap is -1.5 to 5.5 points. What goes in the Strategy Office note?\n\n- A. Not shown: the gap could be zero, or as large as 5.5\n- B. Model B is better, as the measured gap is positive\n- C. Model A is better, since the interval dips below zero\n- D. The two models are equal, since the interval holds zero","notes":"Answer: not shown, with the range. If the room picks \"equal\", go back to the overlap slide: not shown is not equal.","minutes":null,"lo":["LO3"]},{"id":"lab-1-2","n":22,"title":"Interval for a two-model accuracy gap","kind":"lab","session":2,"hash":"2df5b786","md":"#### [day1#lab-1-2] Interval for a two-model accuracy gap\n\nLab 1.2 · 45 min\n\nA paired 95% interval for Model Q against Model P on 400 shared questions, overall and in Arabic, with a verdict. AI-off.\n\n[D1_2_interval.html](https://sdaiaacademy.github.io/fnd-aic-103/labs/D1_2_interval.html)\n\n- [ ] Read Vendor B's claim and the item file (5 min)\n- [ ] Compute each model's accuracy and the gap (6 min)\n- [ ] Compute the per-item differences and the paired standard error (10 min)\n- [ ] Compute the 95% interval and write the verdict (8 min)\n- [ ] Repeat on the Arabic items (10 min)\n- [ ] Compare with the unpaired interval (6 min)\n- [ ] ✱ Stretch: How many Arabic items would the test need for the Arabic interval to be as narrow as the overall one?","notes":"AI-off. The template on the work sheet names every cell. Common slips: STDEV over the model columns instead of the difference column; dividing by n instead of its square root. At 20 minutes, everyone should have the overall interval before starting Arabic.\n\nReference verdicts are in labs/solutions/answer_key.md for the debrief that opens Session 3.","minutes":null,"lo":[]},{"id":"s3","n":23,"title":"Same benchmark, different result","kind":"section","session":3,"hash":"f9cc5725","md":"#### [day1#s3] Same benchmark, different result\n\n*Session 3*\n\n- List every difference between two published runs of one benchmark on a comparability checklist\n- Rescore one run on the other run's rules, one difference at a time, and say what is left unexplained\n- Compute the cost per completed task of each run","notes":"","minutes":null,"lo":["LO2"]},{"id":"debrief-1-2","n":24,"title":"The overall gap is real but could be small; the Arabic gap is not shown","kind":"content","session":3,"hash":"097a10c3","md":"#### [day1#debrief-1-2] The overall gap is real but could be small; the Arabic gap is not shown\n\n*Lab 1.2 debrief*\n\n| Gap, Q minus P | Paired 95% interval |\n| --- | --- |\n| Overall, 4.0 pts (400 items) | 0.8 to 7.2 |\n| Arabic, 2.0 pts (100 items) | -5.9 to 9.9 |\n| Overall, unpaired | -1.8 to 9.8 |\n\n> **Pairing changed the verdict.** The unpaired interval would have called a real gap noise. \"Better in Arabic too\" rests on 100 items and is not shown.","notes":"From the reference run: a t interval gives 0.76 to 7.24, and the exact test on the 44 disagreeing items gives p = 0.023, so the verdicts do not hang on 1.96. Ask for one-line verdicts from two participants.","minutes":null,"lo":["LO3"]},{"id":"same-model","n":25,"title":"The same model can score 10 points apart under different settings","kind":"content","session":3,"hash":"e9b8bd68","md":"#### [day1#same-model] The same model can score 10 points apart under different settings\n\n*Same model, different settings*\n\n- **65%** the developer's reported score\n- **55% ± 3** 16 independent runs, averaged\n\nOne model on GPQA Diamond. Epoch AI attributes the gap to \"differences in evaluation settings\" and notes that prompts and temperatures often go unreported. Source: Epoch AI benchmarking hub.","notes":"Nobody needs to be dishonest for this to happen: prompt, temperature, number of runs and answer extraction all move a score. Epoch runs every model under one documented setup for that reason. We do not name the model: the point is the mechanism.\n\nSource: epoch.ai/benchmarks, \"Common questions\": \"Why are some of your scores different from those reported elsewhere?\" (a model released in October 2024: 65% claimed, 0.55 ± 0.03 over 16 runs).","minutes":null,"lo":["LO2"]},{"id":"factors","n":26,"title":"Before comparing two scores, check eight things","kind":"content","session":3,"hash":"7b6476f0","md":"#### [day1#factors] Before comparing two scores, check eight things\n\n*The comparability checklist*\n\n| Factor | The question to ask |\n| --- | --- |\n| Who ran it | The developer, or an independent group? |\n| Model build | The same release, or a preview? |\n| Tasks counted | All of them, or a subset? Which denominator? |\n| Attempts | One try, or the best of several? |\n| Partial credit | Finished only, or a threshold on a partial score? |\n| Grader | Tests, exact match, or a model-graded rubric? |\n| Harness | Which tools, planner, retries, prompts? |\n| Token budget | How much the agent may spend before it stops |","notes":"This is the checklist participants fill in lab 1.3. The entry's five (partial credit, attempts, harness, token budget, grader) plus three that run cards often bury: who ran it, the build and the subset.\n\nTokens as a unit of cost and context are taught in FND-AIC-102; here we need only that a budget caps how long an agent can try.","minutes":null,"lo":["LO2"]},{"id":"attempts","n":27,"title":"The best of three tries is a different number from one try","kind":"content","session":3,"hash":"bc33d371","md":"#### [day1#attempts] The best of three tries is a different number from one try\n\n*Attempts*\n\n| Item | Value |\n| --- | --- |\n| 1 attempt | 40% |\n| best of 2 | 64% |\n| best of 3 | 78.4% |\n| best of 5 | 92.2% |\n\nIf one attempt succeeds 40% of the time and attempts are independent: 1 - 0.6 to the power k. Computed by labs/_tools/slide_numbers.py.\n\n> **Who picks the best attempt?** In use, a clerk gets one answer and has to know if it is right.","notes":"Real attempts are not independent, so the rise is usually smaller; the direction holds. Best-of-k needs something that knows which attempt was right: a test suite in the benchmark, not a clerk at Najaib.","minutes":null,"lo":["LO2"]},{"id":"budget-grader","n":28,"title":"The harness, the budget and the grader decide what \"solved\" means","kind":"content","session":3,"hash":"1774103b","md":"#### [day1#budget-grader] The harness, the budget and the grader decide what \"solved\" means\n\n*The bar itself*\n\n- **Harness.** The program around the model: its tools, planner and retries. A better harness raises the score of the same model.\n- **Token budget.** A smaller budget stops long tasks early and fails them.\n- **Grader.** Unit tests are strict; a model-graded rubric with a threshold is often kinder, and can be wrong.\n\n> **None of these is cheating.** Each is a choice that has to be on the run card before two scores are compared.","notes":"Ask: which of the three would Najaib control if it bought the agent? The harness and budget are partly the buyer's; the grader is the buyer's acceptance test.","minutes":null,"lo":["LO2"]},{"id":"cost-per-task","n":29,"title":"Divide the cost of a run by the tasks it completed, not by the tasks it tried","kind":"content","session":3,"hash":"bf210139","md":"#### [day1#cost-per-task] Divide the cost of a run by the tasks it completed, not by the tasks it tried\n\n*Cost per completed task*\n\n| Run | Cost | Per completed task |\n| --- | --- | --- |\n| X: 3 attempts, 2.4M tokens, 48 done | SAR 28.80 | SAR 0.60 |\n| Y: 1 attempt, 0.9M tokens, 36 done | SAR 10.80 | SAR 0.30 |\n\nSynthetic, at SAR 12 per million tokens. Computed by labs/_tools/slide_numbers.py.\n\n> **The higher score can cost twice as much per finished task.** Put both on the same line of the note.","notes":"Cost per completed task joins two numbers a launch note usually keeps apart. Prices change: say which price and date you used.","minutes":null,"lo":["LO2"]},{"id":"one-rule","n":30,"title":"Rescore one run on the other's rules, one rule at a time","kind":"content","session":3,"hash":"94c9faba","md":"#### [day1#one-rule] Rescore one run on the other's rules, one rule at a time\n\n*Method*\n\n1. **0 · Reproduce** the published number from the log\n2. **1 · Attempts** keep the first try only\n3. **2 · Credit** count finished only\n4. **3 · Denominator** all tasks, with the excluded ones bounded\n\n> **What is left** after the last step is what the logs cannot explain: harness, budget, grader, build. Say so.","notes":"If step 0 fails, stop: the log does not match the claim, and that is the finding. Changing one rule at a time shows how much each rule is worth.","minutes":null,"lo":["LO2"]},{"id":"check-comparability","n":31,"title":"What do you do first?","kind":"quiz","session":3,"hash":"a3aa995b","md":"#### [day1#check-comparability] What do you do first?\n\n*Checkpoint*\n\n**Question:** Run 1 reports 70% with the best of five attempts. Run 2 reports 48% with one attempt. Same model, same tasks, same grader. What do you do before comparing them?\n\n- A. Average the two and report 59%\n- B. Trust run 2, since vendors inflate scores\n- C. Rerun both with a larger token budget\n- D. Rescore run 1 on its first attempt only","notes":"Answer: rescore on the first attempt. If anyone says \"trust the independent run\", ask what the independent run would score with five attempts.","minutes":null,"lo":["LO2"]},{"id":"lab-1-3","n":32,"title":"Comparability checklist for a harness change","kind":"lab","session":3,"hash":"31dd92c2","md":"#### [day1#lab-1-3] Comparability checklist for a harness change\n\nLab 1.3 · 45 min\n\nTwo published results for one model on one agent benchmark: a checklist of what changed, a rescoring and the cost per completed task. AI as a tutor.\n\n[D1_3_comparability.html](https://sdaiaacademy.github.io/fnd-aic-103/labs/D1_3_comparability.html)\n\n- [ ] Read the two run cards side by side (7 min)\n- [ ] Fill the checklist: what differs in each factor (10 min)\n- [ ] Rescore the vendor's log on the tracker's rules, one factor at a time (12 min)\n- [ ] Compute the cost per completed task of each run (8 min)\n- [ ] Write what the two results can and cannot say together (8 min)\n- [ ] ✱ Stretch: Which differences cannot be checked from the logs? Write the three questions to send Vendor A.","notes":"AI as a tutor: participants may ask an assistant to explain a term; the checklist is theirs. The files are synthetic and public. Walk the room at step 3: anyone who cannot reproduce 62% has the threshold or the attempts wrong.\n\nReference rescoring in labs/solutions/answer_key.md, for the debrief that opens Session 4.","minutes":null,"lo":[]},{"id":"s4","n":33,"title":"Claims about use and value","kind":"section","session":4,"hash":"7673c424","md":"#### [day1#s4] Claims about use and value\n\n*Session 4*\n\n- State for any adoption figure its unit, denominator, time window and whether it was reported or measured\n- Read a randomised pilot's effect with its interval next to what participants reported\n- List what a model or system card leaves out before quoting it in a brief","notes":"","minutes":null,"lo":["LO4","LO5"]},{"id":"debrief-1-3","n":34,"title":"Retries and the threshold explain most of the 24 points","kind":"content","session":4,"hash":"b5303fba","md":"#### [day1#debrief-1-3] Retries and the threshold explain most of the 24 points\n\n*Lab 1.3 debrief*\n\n| Vendor log, rescored | Rate |\n| --- | --- |\n| Vendor's rules (best of 3, score of 0.8 or more) | 61.7% |\n| First attempt only | 51.7% |\n| And finished only | 45.0% |\n| Tracker, on the same 120 tasks | 41.7% |\n| Tracker, on the 30 excluded tasks | 23.3% |\n\n> **Cost per completed task:** SAR 1.77 on the vendor's run, SAR 0.86 on the tracker's.","notes":"The excluded tasks were harder. The 3.3 points left on the same tasks mix harness, budget, grader and build: the logs cannot split them. Neither number is \"the truth\"; the tracker's rules are closer to Najaib's use.","minutes":null,"lo":["LO2"]},{"id":"denominators","n":35,"title":"Every adoption figure is a fraction: read the bottom first","kind":"content","session":4,"hash":"b8889227","md":"#### [day1#denominators] Every adoption figure is a fraction: read the bottom first\n\n*Adoption figures*\n\n| Item | Value |\n| --- | --- |\n| Organisational adoption | 88% |\n| US workers using generative AI for work | 41% |\n| US firms using AI in any business function | 18% |\n\nSources: AI Index 2026 (organisational adoption); Federal Reserve FEDS Note, 3 April 2026 (worker survey to November 2025; Census business survey, year-end 2025).","notes":"Three true figures from 2025 and 2026 sources, from about 18% to 88%. They count different units (organisations that answered a survey, workers, all firms) over different windows. Nobody is wrong; the sentences that quote them often are.\n\nSources: hai.stanford.edu/ai-index/2026-ai-index-report; federalreserve.gov FEDS Note \"Monitoring AI Adoption in the U.S. Economy\".","minutes":null,"lo":["LO4"]},{"id":"wording-window","n":36,"title":"When a survey changes its question, the figure changes with it","kind":"content","session":4,"hash":"16ea2f68","md":"#### [day1#wording-window] When a survey changes its question, the figure changes with it\n\n*Wording and windows*\n\n- **about 10%** used AI in \"producing goods or services\" (old wording)\n- **about 18%** used AI in \"any of its business functions\" (from November 2025)\n\nUS Census Bureau business survey, as reported by the Federal Reserve FEDS Note of 3 April 2026.\n\n> **Four things to state:** the unit, the denominator, the time window, and whether it was reported or measured.","notes":"The two figures answer different questions, so the step between them cannot be read as growth in use. \"Ever tried\", \"in the last month\" and \"every week\" are three windows that give three different numbers for the same people.\n\nSource: federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-accessible-20260403.htm.","minutes":null,"lo":["LO4"]},{"id":"self-report","n":37,"title":"People can feel faster while a trial measures them slower","kind":"content","session":4,"hash":"276c01b7","md":"#### [day1#self-report] People can feel faster while a trial measures them slower\n\n*Self-report against measurement*\n\n- **-24%** time developers forecast before\n- **-20%** time they believed after\n- **+19%** time measured with AI allowed\n\nA randomised trial of 16 experienced open-source developers on 246 tasks, early 2025. Source: Becker et al. 2025.","notes":"One trial, one kind of work, one period: it does not show that AI slows everyone down. It shows that self-reports and measurements can point in opposite directions, so a survey of perceived savings is not an effect size.\n\nSource: arxiv.org/abs/2507.09089.","minutes":null,"lo":["LO4"]},{"id":"why-randomise","n":38,"title":"Without a control group, everything that changed is credited to the tool","kind":"content","session":4,"hash":"3bd8091b","md":"#### [day1#why-randomise] Without a control group, everything that changed is credited to the tool\n\n*Controlled studies*\n\n1. **Assign at random** half get the tool, half do not\n2. **Measure both** the same outcome, from the same system\n3. **Compare** the difference between groups, with its interval\n\n> **Both groups usually improve.** A quieter month, practice, attention: the control group absorbs it, so the difference is what the tool added.","notes":"The interval for a difference of two group means works like the one in Session 2, without pairing: add s squared over n for each group, then take the square root of the sum. Lab 1.4 asks for it on Najaib's pilot.","minutes":null,"lo":["LO4"]},{"id":"cards-omit","n":39,"title":"Read a card for what it leaves out as much as for what it says","kind":"content","session":4,"hash":"ba7b2a92","md":"#### [day1#cards-omit] Read a card for what it leaves out as much as for what it says\n\n*Model and system cards*\n\n- Model cards were proposed to report intended use and evaluation across conditions and groups\n- Check the card for: run settings, attempts, subsets, the grader, who ran the evaluation\n- Check languages: is Arabic tested, or only mentioned?\n- Check the date: which build was evaluated?\n\n- **Silence is information.** A card that gives a score without its settings has told you the claim cannot yet be compared.","notes":"Mitchell et al. (2019) proposed model cards with intended use, evaluation procedures and results across groups. System cards for agents add tools and safeguards. Drafting a model card is taught in FND-AIC-101; here we only read them.\n\nSource: arxiv.org/abs/1810.03993.","minutes":null,"lo":["LO5"]},{"id":"shows-asserts","n":40,"title":"Separate what the evidence shows from what the claim asserts","kind":"content","session":4,"hash":"05813573","md":"#### [day1#shows-asserts] Separate what the evidence shows from what the claim asserts\n\n*The evidence brief*\n\n| Part of the brief | What goes in it |\n| --- | --- |\n| The claim | Quoted exactly, with who made it and where |\n| What it shows | The result, on which tasks, under which rules |\n| What it asserts beyond that | The jump from the result to the headline |\n| Uncertainty and coverage | Interval or sample size; tasks and languages left out |\n| The settling test | The one test that would confirm or refute it |","notes":"This is the structure of the capstone brief (labs/files/capstone/brief_template.md). Vendor statements and independent evidence are labelled separately, every number is traced to its original, and any AI assistance is disclosed.","minutes":null,"lo":["LO5"]},{"id":"settling-test","n":41,"title":"Name a test specific enough that someone could run it next week","kind":"content","session":4,"hash":"8e1e2e71","md":"#### [day1#settling-test] Name a test specific enough that someone could run it next week\n\n*The settling test*\n\n- **Too vague.** \"More evaluation is needed.\" \"Test it on real data.\"\n- **Specific.** \"One attempt per task on 200 of our Arabic and English documents, every check passed, against the current process, with the interval reported.\"\n\n> **A good test names** the items, the rule for success, the comparison and the number of items it needs.","notes":"Ask the room to improve one vague test from their own work. The settling test is a fifth of the brief's marks.","minutes":null,"lo":["LO5"]},{"id":"check-self-report","n":42,"title":"Which statement does the evidence support?","kind":"quiz","session":4,"hash":"e4e40253","md":"#### [day1#check-self-report] Which statement does the evidence support?\n\n*Checkpoint*\n\n**Question:** Staff at a firm say an assistant saves them 30% of their time. A randomised trial at the same firm measured a 3-point saving, with a 95% interval of -4 to 10 points. Which statement is supported?\n\n- A. Staff save about 30%, since they know their own work\n- B. The measured saving is small and may be zero; staff perceive more\n- C. The trial failed, because its result disagrees with the staff survey\n- D. The true saving lies between the two, at about 16%","notes":"Answer: small and may be zero; perceived more. If the room picks \"between the two\", ask what unit 16% would be a percentage of.","minutes":null,"lo":["LO4"]},{"id":"lab-1-4","n":43,"title":"Reconciling three adoption figures","kind":"lab","session":4,"hash":"26c716ff","md":"#### [day1#lab-1-4] Reconciling three adoption figures\n\nLab 1.4 · 45 min\n\nRecompute 91%, 54% and 19% from their sources, say what each counts, and set a randomised pilot against self-reports. AI as a tutor.\n\n[D1_4_adoption.html](https://sdaiaacademy.github.io/fnd-aic-103/labs/D1_4_adoption.html)\n\n- [ ] Read the three figures and their sources in the board paper (5 min)\n- [ ] Recompute each figure from its source (12 min)\n- [ ] Fill the reconciliation: unit, denominator, window, reported or measured (10 min)\n- [ ] Compute the pilot's effect with its interval and set it beside the self-reported saving (12 min)\n- [ ] Rewrite the board paper's sentence (6 min)\n- [ ] ✱ Stretch: Propose the one adoption figure the board should track each quarter, with its denominator and window.","notes":"AI as a tutor. The commonest slip is quoting the respondents' share as the company's share; the second is reporting the assistant arm's change without the control. At 25 minutes, everyone should have the reconciliation table before the pilot.\n\nReference figures in labs/solutions/answer_key.md; the debrief follows the lab.","minutes":null,"lo":[]},{"id":"debrief-1-4","n":44,"title":"91%, 54% and 19% count different things, and the pilot did not show a saving","kind":"content","session":4,"hash":"fbffe696","md":"#### [day1#debrief-1-4] 91%, 54% and 19% count different things, and the pilot did not show a saving\n\n*Lab 1.4 debrief*\n\n| Figure | What it counts |\n| --- | --- |\n| 91% | firms that answered a tool vendor's survey and ever tried AI |\n| 54% | staff who answered the pulse and said yes; 28% of all staff |\n| 19% | all staff, approved assistant, a session in each of four weeks |\n| Pilot | -5.0 points (95% interval -12.4 to 2.5); self-reported 27% |","notes":"From the reference run. Respondents were more active in the logs (60%) than the rest (27%): the pulse figure is not the company's figure even before the window. Ask for one rewritten board sentence; the reference sentence is in the answer key.","minutes":null,"lo":["LO4"]},{"id":"wrap-up","n":45,"title":"Three things to keep","kind":"content","session":4,"hash":"88d169b7","md":"#### [day1#wrap-up] Three things to keep\n\n*Day 1 · wrap-up*\n\n- **Ask what is counted.** Partial credit or finished tasks; which items, attempts, grader and denominator.\n- **Ask how sure.** A gap comes with its interval; a rank with its ties; \"not shown\" is not \"equal\".\n- **Ask what would settle it.** Name the test, its items and its rule, and the languages it must cover.","notes":"Go back to the two AI numbers the room gave at the start. Ask which of the three questions each one fails.","minutes":null,"lo":[]},{"id":"next","n":46,"title":"The scenario check, then your evidence brief","kind":"content","session":4,"hash":"aca17423","md":"#### [day1#next] The scenario check, then your evidence brief\n\n*Next*\n\n- 30 minutes, without AI: eight short claims, one question each\n- Then an hour for the brief, on a claim assigned to you in the room\n- For the brief, not the check, you may reuse your four lab workbooks","notes":"Switch to the capstone deck. Collect phones and close AI tools for the scenario check.","minutes":null,"lo":[]}],"activities":[{"id":"check-partial-q1","slide":"check-partial","type":"single","prompt":"A vendor reports \"an average score of 0.9 on 50 tasks, each graded by 10 checks\". The buyer can only use documents that pass every check. Which figure should the buyer ask for?","options":[{"key":"A","text":"The same average score, measured on 200 tasks"},{"key":"B","text":"The average score weighted by task length"},{"key":"C","text":"The share of tasks passing all 10 checks"},{"key":"D","text":"The median score across the 50 tasks"}],"correct":[2],"explanation":"The buyer's decision turns on finished documents, and only the share of tasks with every check passed counts those.","misconceptions":["Treats noise as the problem: more tasks narrow the estimate but still count partial credit","Changes the weighting, not what is counted: a weighted average of partial scores is still partial","","A median of partial scores is still a partial score, and says nothing of finished tasks"],"lo":["LO2"]},{"id":"check-interval-q1","slide":"check-interval","type":"single","prompt":"On 200 shared questions, Model B leads Model A by 2 points. The paired 95% interval for the gap is -1.5 to 5.5 points. What goes in the Strategy Office note?","options":[{"key":"A","text":"Not shown: the gap could be zero, or as large as 5.5"},{"key":"B","text":"Model B is better, as the measured gap is positive"},{"key":"C","text":"Model A is better, since the interval dips below zero"},{"key":"D","text":"The two models are equal, since the interval holds zero"}],"correct":[0],"explanation":"Zero is inside the interval, so the test cannot tell the models apart, and the upper end says how large the gap might still be.","misconceptions":["","Reads the point estimate alone: a positive gap inside the noise is not evidence of a lead","Misreads the interval: going below zero means zero is plausible, not that A leads","Reads not shown as equal: the interval also allows a gap of more than 5 points"],"lo":["LO3"]},{"id":"check-comparability-q1","slide":"check-comparability","type":"single","prompt":"Run 1 reports 70% with the best of five attempts. Run 2 reports 48% with one attempt. Same model, same tasks, same grader. What do you do before comparing them?","options":[{"key":"A","text":"Average the two and report 59%"},{"key":"B","text":"Trust run 2, since vendors inflate scores"},{"key":"C","text":"Rerun both with a larger token budget"},{"key":"D","text":"Rescore run 1 on its first attempt only"}],"correct":[3],"explanation":"The stated difference is the number of attempts; scoring run 1 on its first attempt puts both runs on one rule.","misconceptions":["Averages two different measures: 59% belongs to no rule anyone ran","Assumes a motive: both can be honest, because the rules differ","Changes a factor that is not the stated difference, and leaves attempts unequal",""],"lo":["LO2"]},{"id":"check-self-report-q1","slide":"check-self-report","type":"single","prompt":"Staff at a firm say an assistant saves them 30% of their time. A randomised trial at the same firm measured a 3-point saving, with a 95% interval of -4 to 10 points. Which statement is supported?","options":[{"key":"A","text":"Staff save about 30%, since they know their own work"},{"key":"B","text":"The measured saving is small and may be zero; staff perceive more"},{"key":"C","text":"The trial failed, because its result disagrees with the staff survey"},{"key":"D","text":"The true saving lies between the two, at about 16%"}],"correct":[1],"explanation":"The randomised trial measures the effect against a control group, and its interval includes zero; the survey measures what staff believe.","misconceptions":["Takes perception as measurement: people misjudge their own speed, sometimes in the wrong direction","","Treats the disagreement as a failure: the trial is the stronger design, and the gap is the finding","Averages a perception and a measurement as if they measured the same thing"],"lo":["LO4"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day1.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

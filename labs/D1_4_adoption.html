@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.4 · Reconciling three adoption figures · Reading AI Evidence: Benchmarks, Claims and Statistics</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_4_adoption.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day1.html#lab-1-4">Back to the slides</a></nav></div>
+<span class="tag">Lab 1.4</span>
+<h1>Reconciling three adoption figures</h1>
+<p>Recompute 91%, 54% and 19% from their sources, say what each counts, and set a randomised pilot against self-reports. AI as a tutor.</p>
+<div class="meta"><span>45 minutes</span><span>Day 1</span><span>Session 4: Claims about use and value</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.4">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>A draft board paper quotes 91%, 54% and 19% for AI use and says a pilot "saved over a quarter of document time". By the end you can say what each figure counts, recompute each one from its source, and set the pilot's measured effect, with its interval, beside what the clerks reported.</p>
+  </div>
+
+  <div class="callout tip"><b>AI as a tutor.</b> You may ask a chat assistant what a term means or how a formula works. The reconciliation table and the rewritten sentence are yours.</div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="files/board_paper.md">board_paper.md</a>: the extract and where each figure came from</li>
+    <li><a href="files/D1_4_workbook.xlsx">D1_4_workbook.xlsx</a>: <code>staff</code> (1,180 staff: the pulse survey and the licence logs), <code>pilot</code> (80 clerks) and the <code>work</code> sheet</li>
+    <li>or <a href="files/staff.csv">staff.csv</a> and <a href="files/pilot.csv">pilot.csv</a></li>
+    <li><a href="files/reconciliation_template.md">reconciliation_template.md</a></li>
+  </ul>
+
+  <div class="step">
+    <h3>Read the three figures and their sources in the board paper <span class="min">5 min</span></h3>
+    <p>For each figure, underline who was counted, out of whom, over what time, and whether someone said it or a system recorded it.</p>
+  </div>
+
+  <div class="step">
+    <h3>Recompute each figure from its source <span class="min">12 min</span></h3>
+    <p>The industry figure from its counts; the pulse figure from <code>pulse_answered</code> and <code>pulse_used_ai_last_month</code>; the IT figure from <code>weeks_active_last_4</code>. Then compute two more: the pulse answers over all staff, and any session in the last 30 days from the logs, for respondents and for the rest.</p>
+  </div>
+
+  <div class="step">
+    <h3>Fill the reconciliation: unit, denominator, window, reported or measured <span class="min">10 min</span></h3>
+    <p>One row per figure. If two figures differ only in their denominator, the table should show it.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compute the pilot's effect with its interval and set it beside the self-reported saving <span class="min">12 min</span></h3>
+    <p>For each clerk, the percent change in minutes per document (<code>=(D2-C2)/C2*100</code>). The effect is the assistant arm's average minus the control arm's. For its standard error, add s²/n for each arm, then take the square root of the sum. Then the 95% interval, and next to it the average saving the assistant arm reported.</p>
+  </div>
+
+  <div class="step">
+    <h3>Rewrite the board paper's sentence <span class="min">6 min</span></h3>
+    <p>Two or three sentences that a board member can repeat without being wrong: each figure with what it counts, and the pilot as measured.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Propose the one adoption figure the board should track each quarter: its unit, denominator, window and source, and why that one.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Which two of the three figures could both be true of the same staff in the same month?</li>
+    <li>Why might the staff who answered the pulse survey not be like the staff who did not?</li>
+    <li>What does the control arm tell you that the assistant arm alone cannot?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Reference figures, a model reconciliation and a rewritten sentence: <code>labs/solutions/answer_key.md</code> (section 1.4); solution workbook <code>labs/solutions/D1_4_solution.xlsx</code>.</p>
+    <p>Traps: averaging the three figures; reading the respondents' share as the company's share; reporting the assistant arm's change without the control; quoting the self-report as the effect.</p>
+  </details>
+</article>
+<nav class="pager"><a href="D1_3_comparability.html" rel="prev">← Previous lab</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Reading AI Evidence: Benchmarks, Claims and Statistics<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 6a1e9cf</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T12:03:34Z","version":"2027.1.0","commit":"6a1e9cf"},"course":{"id":"fnd-aic-103","code":"FND-AIC-103","title":"Reading AI Evidence: Benchmarks, Claims and Statistics","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fnd-aic-103/","repo":"SDAIAAcademy/fnd-aic-103","home":"../index.html"},"lab":{"id":"1.4","title":"Reconciling three adoption figures","summary":"Recompute 91%, 54% and 19% from their sources, say what each counts, and set a randomised pilot against self-reports. AI as a tutor.","minutes":45,"day":1,"unit":"Day 1","session":4,"deck":"../slides/day1.html#lab-1-4","prev":"D1_3_comparability.html","next":null,"alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>
